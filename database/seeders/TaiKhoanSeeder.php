@@ -17,6 +17,7 @@ class TaiKhoanSeeder extends Seeder
             [
                 'ma_tk' => 'TK01',
                 'email' => 'admin@example.com',
+                'so_dien_thoai' => '0900000001',
                 'mat_khau' => $password,
                 'vai_tro' => 'admin',
                 'trang_thai' => 'hoat_dong',
