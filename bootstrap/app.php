@@ -16,6 +16,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'vai_tro' => KiemTraVaiTro::class,
         ]);
+
+        $middleware->redirectGuestsTo(
+            fn (Request $request) => route('dang-nhap')
+        );
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

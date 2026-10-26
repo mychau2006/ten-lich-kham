@@ -103,7 +103,6 @@
             color: #fff;
         }
 
-        /* Menu tài khoản */
         .tai-khoan {
             position: relative;
         }
@@ -164,7 +163,6 @@
             font-size: 21px;
         }
 
-        /* Làm mục Cá nhân đậm màu, dễ nhận biết và dễ bấm */
         .menu-tai-khoan .muc-tk.ca-nhan {
             background: #dce9ff;
             border-color: #a9c7f8;
@@ -206,6 +204,22 @@
             color: #fff;
         }
 
+        /* Bổ sung: số thông báo chưa đọc */
+        .so-thong-bao {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            margin-left: 6px;
+            border-radius: 10px;
+            background: #dc3545;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
         @media (max-width: 768px) {
             .topbar .container-xl {
                 gap: 12px !important;
@@ -236,28 +250,96 @@
 <body>
     @php
         $on = trim($__env->yieldContent('active'));
+        $vaiTro = auth()->check() ? auth()->user()->vai_tro : null;
+
+        /*
+         * Bổ sung: đếm thông báo chưa đọc của tài khoản đang đăng nhập.
+         * Dùng try/catch để tránh làm hỏng giao diện nếu bảng chưa tồn tại.
+         */
+        $soThongBaoChuaDoc = 0;
+
+        if (auth()->check() && $vaiTro === 'benh_nhan') {
+            try {
+                $soThongBaoChuaDoc = \Illuminate\Support\Facades\DB::table('thong_bao')
+                    ->where('ma_tk', auth()->user()->ma_tk)
+                    ->where('da_doc', false)
+                    ->count();
+            } catch (\Throwable $e) {
+                $soThongBaoChuaDoc = 0;
+            }
+        }
     @endphp
 
     <header class="topbar">
         <div class="container-xl d-flex align-items-center gap-4 flex-wrap">
 
-            <a href="{{ route('dat-lich') }}" class="brand-link">
+            {{-- Logo --}}
+            <a href="{{ $vaiTro === 'admin'
+                ? route('admin.tai-khoan.index')
+                : route('trang-chu') }}"
+               class="brand-link">
                 <div class="brand">Phòng khám đa khoa</div>
                 <div class="small text-secondary">
                     Hệ thống đặt lịch khám trực tuyến
                 </div>
             </a>
 
+            {{-- Menu điều hướng theo vai trò --}}
             <nav class="menu" aria-label="Điều hướng">
-                <a href="{{ route('dat-lich') }}"
-                   class="{{ $on === 'dat-lich' ? 'on' : '' }}">
-                    Đặt lịch khám
-                </a>
-
                 @auth
-                    <a href="{{ route('lich-hen') }}"
-                       class="{{ $on === 'lich-kham' ? 'on' : '' }}">
-                        Lịch khám
+                    @if ($vaiTro === 'admin')
+                        <a href="{{ route('admin.lich-lam-viec.index') }}"
+                           class="{{ request()->routeIs('admin.lich-lam-viec.*') ? 'on' : '' }}">
+                            <i class="bi bi-calendar-week me-2"></i>
+                            Lịch làm việc
+                        </a>
+
+                        <a href="{{ route('admin.tai-khoan.index') }}"
+                           class="{{ request()->routeIs('admin.tai-khoan.*') ? 'on' : '' }}">
+                            <i class="bi bi-gear-fill me-2"></i>
+                            Quản lý tài khoản
+                        </a>
+
+                        {{-- Bổ sung bước 6: quản trị ca làm việc --}}
+                        <a href="{{ route('qt.ca') }}"
+                           class="{{ request()->routeIs('qt.ca*') ? 'on' : '' }}">
+                            <i class="bi bi-calendar2-check me-2"></i>
+                            Quản trị ca làm việc
+                        </a>
+
+                    @elseif ($vaiTro === 'benh_nhan')
+                        <a href="{{ route('dat-lich') }}"
+                           class="{{ $on === 'dat-lich' ? 'on' : '' }}">
+                            Đặt lịch khám
+                        </a>
+
+                        <a href="{{ route('lich-hen') }}"
+                           class="{{ $on === 'lich-kham' ? 'on' : '' }}">
+                            Lịch khám
+                        </a>
+
+                        {{-- Bổ sung bước 6: thông báo của bệnh nhân --}}
+                        <a href="{{ route('thong-bao') }}"
+                           class="{{ request()->routeIs('thong-bao') ? 'on' : '' }}">
+                            <i class="bi bi-bell me-2"></i>
+                            Thông báo
+
+                            @if ($soThongBaoChuaDoc > 0)
+                                <span class="so-thong-bao">
+                                    {{ $soThongBaoChuaDoc }}
+                                </span>
+                            @endif
+                        </a>
+                    @endif
+                @else
+                    <a href="{{ route('trang-chu') }}"
+                       class="{{ request()->routeIs('trang-chu') ? 'on' : '' }}">
+                        Trang chủ
+                    </a>
+
+                    <a href="{{ route('dat-lich') }}"
+                       class="{{ request()->routeIs('dat-lich') ? 'on' : '' }}">
+                        Đặt lịch khám
                     </a>
                 @endauth
             </nav>
@@ -275,11 +357,40 @@
                         </button>
 
                         <div class="dropdown-menu dropdown-menu-end menu-tai-khoan">
-                            <a href="{{ route('ho-so.index') }}"
-                               class="muc-tk ca-nhan">
-                                <i class="bi bi-person-circle"></i>
-                                <span>Cá nhân</span>
-                            </a>
+                            @if ($vaiTro === 'admin')
+                                <div class="px-3 py-2 border-bottom mb-2">
+                                    <div class="fw-bold">Tài khoản Admin</div>
+                                    <small class="text-muted">
+                                        {{ auth()->user()->ma_tk }}
+                                    </small>
+                                </div>
+
+                                <a href="{{ route('admin.tai-khoan.index') }}"
+                                   class="muc-tk ca-nhan">
+                                    <i class="bi bi-gear-fill"></i>
+                                    <span>Quản lý tài khoản</span>
+                                </a>
+
+                            @elseif ($vaiTro === 'benh_nhan')
+                                <a href="{{ route('ho-so.index') }}"
+                                   class="muc-tk ca-nhan">
+                                    <i class="bi bi-person-circle"></i>
+                                    <span>Cá nhân</span>
+                                </a>
+
+                                <a href="{{ route('lich-hen') }}" class="muc-tk">
+                                    <i class="bi bi-calendar-check"></i>
+                                    <span>Lịch khám của tôi</span>
+                                </a>
+
+                            @else
+                                <div class="px-3 py-2">
+                                    <div class="fw-bold">Tài khoản nhân viên</div>
+                                    <small class="text-muted">
+                                        {{ auth()->user()->ma_tk }}
+                                    </small>
+                                </div>
+                            @endif
 
                             <form method="POST" action="{{ route('dang-xuat') }}">
                                 @csrf

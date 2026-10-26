@@ -1,14 +1,21 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Đăng nhập - Phòng khám đa khoa</title>
+    <title>Đăng nhập bệnh nhân - Phòng khám đa khoa</title>
 
     <style>
         * {
             box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --text: #183b43;
+            --muted: #718096;
+            --border: #dce7e9;
         }
 
         body {
@@ -17,160 +24,305 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 24px;
+            padding: 28px 18px;
             font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #eef6ff, #f8fbff);
-            color: #1e293b;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 10% 10%, #d9f2ee 0, transparent 35%),
+                radial-gradient(circle at 90% 90%, #dce9ff 0, transparent 35%),
+                #f5f8fb;
         }
 
-        .login-container {
+        .page {
             width: 100%;
-            max-width: 420px;
-            padding: 36px;
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 20px;
-            box-shadow: 0 12px 35px rgba(37, 99, 235, 0.10);
+            max-width: 980px;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            background: #fff;
+            border: 1px solid #e5ecef;
+            border-radius: 26px;
+            overflow: hidden;
+            box-shadow: 0 24px 70px rgba(29, 67, 79, .12);
         }
 
-        .logo {
-            width: 60px;
-            height: 60px;
-            margin: 0 auto 18px;
+        .intro {
+            padding: 48px 38px;
+            color: #fff;
+            background: linear-gradient(150deg, #115e59, #0f766e 58%, #238b85);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 590px;
+        }
+
+        .brand {
             display: flex;
             align-items: center;
-            justify-content: center;
-            border-radius: 18px;
-            background: #dbeafe;
-            color: #2563eb;
-            font-size: 30px;
-            font-weight: bold;
+            gap: 12px;
         }
 
-        h1 {
-            margin: 0 0 8px;
-            text-align: center;
-            font-size: 26px;
+        .brand-icon {
+            width: 46px;
+            height: 46px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: rgba(255,255,255,.16);
+            border: 1px solid rgba(255,255,255,.25);
+            font-size: 29px;
+            font-weight: 700;
         }
 
-        .subtitle {
-            margin: 0 0 28px;
-            text-align: center;
-            color: #64748b;
+        .brand-name {
+            font-weight: 700;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .brand-caption {
+            font-size: 12px;
+            color: #cce9e5;
+            margin-top: 2px;
+        }
+
+        .intro-content {
+            margin: 52px 0;
+        }
+
+        .eyebrow {
+            color: #bce9e2;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .intro h2 {
+            margin: 0 0 18px;
+            font-size: clamp(28px, 3vw, 37px);
+            line-height: 1.25;
+        }
+
+        .intro p {
+            margin: 0;
+            color: #d6eeeb;
             font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .intro-footer {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,.2);
+            color: #cce9e5;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .login-panel {
+            padding: 46px 48px;
+        }
+
+        .panel-heading {
+            margin-bottom: 30px;
+        }
+
+        .panel-heading h1 {
+            font-size: 29px;
+            margin: 0 0 9px;
+            letter-spacing: -.5px;
+        }
+
+        .panel-heading p {
+            color: var(--muted);
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .notice {
+            margin-bottom: 18px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 13px;
             line-height: 1.6;
         }
 
+        .notice-success {
+            color: #166534;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+        }
+
+        .notice-error {
+            color: #991b1b;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+        }
+
         .form-group {
-            margin-bottom: 18px;
+            margin-bottom: 20px;
         }
 
         label {
             display: block;
-            margin-bottom: 8px;
-            font-size: 14px;
-            font-weight: 600;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 9px;
         }
 
         input {
             width: 100%;
-            padding: 13px 14px;
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            font-size: 15px;
+            padding: 14px 15px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: #fbfdfe;
+            color: var(--text);
+            font-size: 14px;
             outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
+            transition: border-color .2s, box-shadow .2s;
         }
 
         input:focus {
-            border-color: #3b82f6;
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(15,118,110,.09);
+        }
+
+        input::placeholder {
+            color: #a0acb8;
         }
 
         .error {
             margin-top: 7px;
             color: #dc2626;
-            font-size: 13px;
-        }
-
-        .notice {
-            margin-bottom: 20px;
-            padding: 13px 15px;
-            border-radius: 10px;
-            font-size: 14px;
-            line-height: 1.5;
-        }
-
-        .notice-success {
-            color: #166534;
-            background: #dcfce7;
-            border: 1px solid #86efac;
-        }
-
-        .notice-error {
-            color: #991b1b;
-            background: #fee2e2;
-            border: 1px solid #fca5a5;
+            font-size: 12px;
         }
 
         .login-button {
             width: 100%;
-            margin-top: 6px;
             padding: 14px;
             border: none;
-            border-radius: 10px;
-            background: #2563eb;
-            color: #ffffff;
-            font-size: 16px;
-            font-weight: 600;
+            border-radius: 11px;
+            background: var(--primary);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
             cursor: pointer;
-            transition: background 0.2s;
+            transition: background .2s, transform .2s;
+            margin-top: 4px;
         }
 
         .login-button:hover {
-            background: #1d4ed8;
-        }
-
-        .footer {
-            margin-top: 24px;
-            text-align: center;
-            color: #64748b;
-            font-size: 13px;
-            line-height: 1.6;
+            background: var(--primary-dark);
+            transform: translateY(-1px);
         }
 
         .register-link {
-            margin-top: 18px;
+            margin-top: 23px;
             text-align: center;
-            font-size: 14px;
+            font-size: 13px;
+            color: #64748b;
         }
 
         .register-link a {
-            color: #2563eb;
+            color: var(--primary);
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 700;
+            margin-left: 4px;
         }
 
         .register-link a:hover {
             text-decoration: underline;
         }
 
-        @media (max-width: 480px) {
-            .login-container {
-                padding: 26px 22px;
+        .helper {
+            margin-top: 23px;
+            padding: 14px 15px;
+            border-radius: 10px;
+            background: #f4f8fa;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .footer-note {
+            margin-top: 27px;
+            text-align: center;
+            color: #9aa6b2;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 760px) {
+            .page {
+                max-width: 480px;
+                grid-template-columns: 1fr;
+            }
+
+            .intro {
+                min-height: auto;
+                padding: 25px 27px;
+            }
+
+            .intro-content {
+                margin: 30px 0 24px;
+            }
+
+            .intro h2 {
+                font-size: 26px;
+            }
+
+            .intro-footer {
+                display: none;
+            }
+
+            .login-panel {
+                padding: 32px 27px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .login-panel {
+                padding: 27px 20px;
             }
         }
     </style>
 </head>
 
 <body>
-    <main class="login-container">
-        <div class="logo">+</div>
+<main class="page">
+    <section class="intro">
+        <div class="brand">
+            <div class="brand-icon">+</div>
+            <div>
+                <div class="brand-name">PHÒNG KHÁM ĐA KHOA</div>
+                <div class="brand-caption">Hệ thống quản lý và đặt lịch khám</div>
+            </div>
+        </div>
 
-        <h1>Đăng nhập</h1>
-        <p class="subtitle">
-            Đăng nhập để quản lý lịch hẹn khám bệnh của bạn.
-        </p>
+        <div class="intro-content">
+            <div class="eyebrow">Dành cho bệnh nhân</div>
+
+            <h2>Chăm sóc sức khỏe bắt đầu từ một lịch hẹn.</h2>
+
+            <p>
+                Đăng nhập để đặt lịch khám, theo dõi lịch hẹn
+                và quản lý thông tin cá nhân.
+            </p>
+        </div>
+
+        <div class="intro-footer">
+            Hệ thống hỗ trợ quản lý lịch khám và thông tin người dùng.<br>
+            Vui lòng sử dụng tài khoản bệnh nhân của bạn.
+        </div>
+    </section>
+
+    <section class="login-panel">
+        <div class="panel-heading">
+            <h1>Chào mừng bạn</h1>
+            <p>Đăng nhập vào tài khoản bệnh nhân của bạn.</p>
+        </div>
 
         @if (session('thong_bao'))
             <div class="notice notice-success" role="status">
@@ -189,6 +341,7 @@
 
             <div class="form-group">
                 <label for="so_dien_thoai">Số điện thoại</label>
+
                 <input
                     type="tel"
                     id="so_dien_thoai"
@@ -206,6 +359,7 @@
 
             <div class="form-group">
                 <label for="mat_khau">Mật khẩu</label>
+
                 <input
                     type="password"
                     id="mat_khau"
@@ -227,13 +381,18 @@
 
         <div class="register-link">
             Chưa có tài khoản?
-            <a href="{{ route('dang-ky') }}">Đăng ký ngay</a>
+            <a href="{{ route('dang-ky') }}">Đăng ký bệnh nhân</a>
         </div>
 
-        <div class="footer">
-            Phòng khám đa khoa<br>
-            Hệ thống đặt lịch khám trực tuyến
+        <div class="helper">
+            Bạn có thể đăng ký tài khoản bệnh nhân để sử dụng
+            chức năng đặt lịch khám.
         </div>
-    </main>
+
+        <div class="footer-note">
+            © Phòng khám đa khoa · Hệ thống đặt lịch khám trực tuyến
+        </div>
+    </section>
+</main>
 </body>
 </html>
