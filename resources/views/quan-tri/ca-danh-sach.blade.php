@@ -1,287 +1,463 @@
 @extends('layouts.app')
 
-@section('tieu-de', 'Quản trị – Ca làm việc')
+@section('tieu-de', 'Quản trị ca làm việc')
 @section('active', 'qt-ca')
 
 @section('noi-dung')
 <style>
-    .qt-shell {
-        max-width: 1200px;
+    .qt-page {
+        max-width: 1180px;
         margin: 0 auto;
-        padding: 8px 0 24px;
+        padding: 8px 0 36px;
+        color: #26364b;
     }
 
-    .qt-header {
+    .qt-page * {
+        box-sizing: border-box;
+    }
+
+    .qt-heading {
+        margin-bottom: 24px;
+    }
+
+    .qt-eyebrow {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        flex-wrap: wrap;
-        margin-bottom: 22px;
+        gap: 8px;
+        margin-bottom: 8px;
+        color: #3975a8;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: .04em;
+        text-transform: uppercase;
     }
 
     .qt-title {
         margin: 0;
-        color: #172b49;
-        font-size: clamp(28px, 3vw, 38px);
-        font-weight: 800;
-        letter-spacing: -0.04em;
+        color: #1e3553;
+        font-size: clamp(26px, 3vw, 32px);
+        font-weight: 750;
+        line-height: 1.35;
+        letter-spacing: -.5px;
     }
 
     .qt-subtitle {
-        margin-top: 6px;
-        color: #6f82a0;
-        font-size: 15px;
-    }
-
-    .qt-summary {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(160px, 1fr));
-        gap: 16px;
-        margin-bottom: 22px;
-    }
-
-    .qt-summary .stat-card {
-        background: linear-gradient(135deg, #ffffff, #f3f7ff);
-        border: 1px solid #dfeaf9;
-        border-radius: 18px;
-        padding: 18px 18px 16px;
-        box-shadow: 0 10px 24px rgba(33, 57, 96, 0.05);
-    }
-
-    .qt-summary .stat-card .label {
-        color: #7387a5;
-        font-size: 12px;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        font-weight: 700;
-    }
-
-    .qt-summary .stat-card .value {
+        max-width: 700px;
         margin-top: 8px;
-        font-size: clamp(22px, 2.6vw, 30px);
-        color: #1d2f4e;
-        font-weight: 800;
-    }
-
-    .board-card {
-        background: #fff;
-        border: 1px solid #e5edf9;
-        border-radius: 22px;
-        box-shadow: 0 12px 32px rgba(17, 31, 57, 0.06);
-        overflow: hidden;
-    }
-
-    .board-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 20px 22px;
-        border-bottom: 1px solid #edf2fa;
-        background: linear-gradient(135deg, #f8fbff, #f4f8ff);
-    }
-
-    .board-head h3 {
-        margin: 0;
-        color: #1d2f4e;
-        font-size: 1.25rem;
-        font-weight: 800;
-    }
-
-    .chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 8px 12px;
-        border-radius: 999px;
-        font-size: 12px;
-        font-weight: 700;
-        background: #edf5ff;
-        color: #285dbd;
-        border: 1px solid #d9e9ff;
-    }
-
-    .board-table-wrap {
-        overflow-x: auto;
-    }
-
-    .board-table {
-        width: 100%;
-        border-collapse: separate;
-        border-spacing: 0;
-        min-width: 820px;
-    }
-
-    .board-table thead th {
-        background: #f6f9fe;
-        border-bottom: 1px solid #e7eefb;
-        color: #5d7291;
-        font-size: 13px;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        padding: 15px 18px;
-        text-align: left;
-    }
-
-    .board-table tbody td {
-        padding: 16px 18px;
-        border-bottom: 1px solid #edf2fa;
-        color: #23375a;
+        color: #64758a;
         font-size: 15px;
-        vertical-align: middle;
-        background: #fff;
-    }
-
-    .board-table tbody tr:hover td {
-        background: #fbfdff;
-    }
-
-    .status-pill {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 80px;
-        padding: 7px 10px;
-        border-radius: 999px;
-        font-size: 12px;
-        font-weight: 700;
-        background: #eaf7ef;
-        color: #1b7f53;
-        border: 1px solid #cbeed8;
-    }
-
-    .btn-action {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 10px;
-        padding: 9px 14px;
-        font-size: 13px;
-        font-weight: 700;
-        text-decoration: none;
-        border: 1px solid #d4e2ff;
-        background: #f1f6ff;
-        color: #1f57b8;
-        transition: 0.15s ease;
-    }
-
-    .btn-action:hover {
-        background: #e6f0ff;
-        color: #183f95;
-    }
-
-    .empty-state {
-        padding: 48px 20px;
-        text-align: center;
-        color: #6d7f9a;
-        font-size: 15px;
-    }
-
-    .note-box {
-        margin-top: 18px;
-        padding: 16px 18px;
-        border-radius: 14px;
-        background: linear-gradient(135deg, #eef7ff, #f4f9ff);
-        border: 1px solid #dfeefc;
-        color: #49668b;
-        font-size: 14px;
         line-height: 1.7;
     }
 
-    @media (max-width: 768px) {
-        .qt-summary {
+    .qt-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 25px;
+    }
+
+    .qt-stat {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        min-width: 0;
+        padding: 20px;
+        border: 1px solid #dfe8f2;
+        border-radius: 13px;
+        background: #fff;
+        box-shadow: 0 4px 15px rgba(31, 55, 82, .035);
+    }
+
+    .qt-stat-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        flex: 0 0 46px;
+        border-radius: 12px;
+        background: #eaf3fc;
+        color: #316b9d;
+        font-size: 21px;
+    }
+
+    .qt-stat-label {
+        color: #718096;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+    }
+
+    .qt-stat-value {
+        margin-top: 4px;
+        color: #243b57;
+        font-size: 28px;
+        font-weight: 750;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+    }
+
+    .qt-panel {
+        overflow: hidden;
+        border: 1px solid #dfe7f0;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 4px 16px rgba(31, 55, 82, .04);
+    }
+
+    .qt-panel-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        padding: 20px 22px;
+        border-bottom: 1px solid #e6edf5;
+        background: #fbfdff;
+    }
+
+    .qt-panel-header h2 {
+        margin: 0;
+        color: #263d59;
+        font-size: 19px;
+        font-weight: 750;
+        line-height: 1.5;
+    }
+
+    .qt-panel-header p {
+        margin: 4px 0 0;
+        color: #718096;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .qt-panel-count {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 11px;
+        border: 1px solid #dbe7f5;
+        border-radius: 9px;
+        background: #f1f7fd;
+        color: #315f8c;
+        font-size: 13px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .qt-table-wrap {
+        overflow-x: auto;
+    }
+
+    .qt-table {
+        width: 100%;
+        min-width: 800px;
+        border-collapse: collapse;
+        text-align: left;
+    }
+
+    .qt-table thead th {
+        padding: 14px 18px;
+        border-bottom: 1px solid #e3eaf2;
+        background: #f5f8fc;
+        color: #536981;
+        font-size: 12px;
+        font-weight: 750;
+        letter-spacing: .035em;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .qt-table tbody td {
+        padding: 16px 18px;
+        border-bottom: 1px solid #edf1f6;
+        color: #42546a;
+        font-size: 14px;
+        line-height: 1.6;
+        vertical-align: middle;
+    }
+
+    .qt-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .qt-table tbody tr:hover td {
+        background: #f9fbfe;
+    }
+
+    .qt-date {
+        color: #2e435d;
+        font-weight: 650;
+        white-space: nowrap;
+    }
+
+    .qt-shift {
+        color: #2a4260;
+        font-weight: 700;
+    }
+
+    .qt-booking-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 36px;
+        min-height: 30px;
+        padding: 5px 10px;
+        border: 1px solid #dce8f6;
+        border-radius: 8px;
+        background: #f1f7fd;
+        color: #315f8c;
+        font-size: 13px;
+        font-weight: 750;
+    }
+
+    .qt-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 9px 13px;
+        border: 1px solid #cbdcf0;
+        border-radius: 9px;
+        background: #fff;
+        color: #2c6199;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background .18s, border-color .18s;
+    }
+
+    .qt-action:hover {
+        background: #edf5fd;
+        border-color: #aac8e8;
+        color: #204e7e;
+    }
+
+    .qt-empty {
+        padding: 48px 20px !important;
+        text-align: center;
+    }
+
+    .qt-empty-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 58px;
+        height: 58px;
+        margin: 0 auto 14px;
+        border-radius: 50%;
+        background: #eef5fb;
+        color: #4778a4;
+        font-size: 25px;
+    }
+
+    .qt-empty strong {
+        display: block;
+        margin-bottom: 5px;
+        color: #344b66;
+        font-size: 16px;
+    }
+
+    .qt-empty span {
+        color: #718096;
+        font-size: 14px;
+    }
+
+    .qt-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-top: 18px;
+        padding: 15px 17px;
+        border: 1px solid #dbe7f3;
+        border-radius: 11px;
+        background: #f5f9fd;
+        color: #536a83;
+        font-size: 13px;
+        line-height: 1.75;
+    }
+
+    .qt-note i {
+        margin-top: 2px;
+        color: #3975a8;
+        font-size: 18px;
+    }
+
+    .qt-note strong {
+        color: #334e6b;
+    }
+
+    @media (max-width: 800px) {
+        .qt-stats {
             grid-template-columns: 1fr;
+            gap: 12px;
         }
 
-        .board-head {
+        .qt-stat {
             padding: 16px;
+        }
+
+        .qt-stat-value {
+            font-size: 25px;
+        }
+
+        .qt-panel-header {
+            padding: 17px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .qt-title {
+            font-size: 25px;
+        }
+
+        .qt-subtitle {
+            font-size: 14px;
+        }
+
+        .qt-panel-header h2 {
+            font-size: 17px;
         }
     }
 </style>
 
-<div class="qt-shell">
-    <div class="qt-header">
-        <div>
-            <h2 class="qt-title">Quản trị ca làm việc</h2>
-            <div class="qt-subtitle">
-                Theo dõi lịch khám theo ca và xử lý các lịch hẹn đã đặt.
+<div class="qt-page">
+    <header class="qt-heading">
+        <div class="qt-eyebrow">
+            <i class="bi bi-hospital" aria-hidden="true"></i>
+            Khu vực quản trị
+        </div>
+
+        <h1 class="qt-title">Quản trị ca làm việc</h1>
+
+        <p class="qt-subtitle">
+            Theo dõi lịch làm việc của bác sĩ và xử lý các lịch hẹn
+            khi có thay đổi về thời gian hoặc ca khám.
+        </p>
+    </header>
+
+    <section class="qt-stats" aria-label="Tổng quan ca làm việc">
+        <div class="qt-stat">
+            <div class="qt-stat-icon">
+                <i class="bi bi-calendar2-week" aria-hidden="true"></i>
+            </div>
+            <div>
+                <div class="qt-stat-label">Tổng số ca hiển thị</div>
+                <div class="qt-stat-value">{{ $ds->count() }}</div>
             </div>
         </div>
-    </div>
 
-    <div class="qt-summary">
-        <div class="stat-card">
-            <div class="label">Tổng ca</div>
-            <div class="value">{{ $ds->count() }}</div>
-        </div>
-
-        <div class="stat-card">
-            <div class="label">Ca còn hoạt động</div>
-            <div class="value">{{ $ds->filter(fn($r) => (int) $r->so_lich_hen > 0)->count() }}</div>
-        </div>
-
-        <div class="stat-card">
-            <div class="label">Lịch hẹn</div>
-            <div class="value">
-                {{ $ds->sum(fn($r) => (int) $r->so_lich_hen) }}
+        <div class="qt-stat">
+            <div class="qt-stat-icon">
+                <i class="bi bi-calendar2-check" aria-hidden="true"></i>
+            </div>
+            <div>
+                <div class="qt-stat-label">Ca có lịch hẹn</div>
+                <div class="qt-stat-value">
+                    {{ $ds->filter(fn($r) => (int) $r->so_lich_hen > 0)->count() }}
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="board-card">
-        <div class="board-head">
-            <h3>Ca làm việc sắp tới</h3>
-            <span class="chip">
-                <i class="bi bi-calendar3"></i>
-                Theo dõi và xử lý
-            </span>
+        <div class="qt-stat">
+            <div class="qt-stat-icon">
+                <i class="bi bi-people" aria-hidden="true"></i>
+            </div>
+            <div>
+                <div class="qt-stat-label">Tổng lịch hẹn</div>
+                <div class="qt-stat-value">
+                    {{ $ds->sum(fn($r) => (int) $r->so_lich_hen) }}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="qt-panel">
+        <div class="qt-panel-header">
+            <div>
+                <h2>Danh sách ca làm việc sắp tới</h2>
+                <p>Chọn một ca để xem chi tiết và xử lý lịch hẹn liên quan.</p>
+            </div>
+
+            <div class="qt-panel-count">
+                <i class="bi bi-calendar3" aria-hidden="true"></i>
+                {{ $ds->count() }} ca làm việc
+            </div>
         </div>
 
-        <div class="board-table-wrap">
-            <table class="board-table">
+        <div class="qt-table-wrap">
+            <table class="qt-table">
                 <thead>
                     <tr>
-                        <th>Ngày</th>
+                        <th>Ngày làm việc</th>
                         <th>Ca</th>
                         <th>Bác sĩ</th>
                         <th>Phòng khám</th>
-                        <th>Lịch hẹn</th>
+                        <th>Số lịch hẹn</th>
                         <th>Thao tác</th>
                     </tr>
                 </thead>
+
                 <tbody>
                     @forelse ($ds as $r)
                         <tr>
-                            <td>{{ \Carbon\Carbon::parse($r->ngay_lam)->format('d/m/Y') }}</td>
-                            <td><strong>{{ $r->ten_ca }}</strong></td>
-                            <td>{{ $r->ho_ten }}</td>
-                            <td>{{ $r->ten_phong }}</td>
                             <td>
-                                <span class="status-pill">{{ $r->so_lich_hen }}</span>
+                                <span class="qt-date">
+                                    {{ \Carbon\Carbon::parse($r->ngay_lam)->format('d/m/Y') }}
+                                </span>
                             </td>
+
                             <td>
-                                <a href="{{ route('qt.ca.chi-tiet', $r->ma_lich) }}" class="btn-action">
-                                    <i class="bi bi-eye me-1"></i>
-                                    Xử lý
+                                <span class="qt-shift">{{ $r->ten_ca }}</span>
+                            </td>
+
+                            <td>{{ $r->ho_ten }}</td>
+
+                            <td>{{ $r->ten_phong }}</td>
+
+                            <td>
+                                <span class="qt-booking-count">
+                                    {{ $r->so_lich_hen }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <a
+                                    href="{{ route('qt.ca.chi-tiet', $r->ma_lich) }}"
+                                    class="qt-action"
+                                >
+                                    <i class="bi bi-clipboard2-check" aria-hidden="true"></i>
+                                    Xem và xử lý
                                 </a>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="empty-state">
-                                Chưa có ca làm việc sắp tới.
+                            <td colspan="6" class="qt-empty">
+                                <div class="qt-empty-icon">
+                                    <i class="bi bi-calendar2-x" aria-hidden="true"></i>
+                                </div>
+
+                                <strong>Chưa có ca làm việc sắp tới</strong>
+                                <span>Hiện chưa có dữ liệu ca làm việc phù hợp để hiển thị.</span>
                             </td>
                         </tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
-    </div>
+    </section>
 
-    <div class="note-box">
-        Ca đã có lịch hẹn phải xử lý qua thao tác đổi hoặc hủy lịch hẹn trước khi thay đổi ca. Hệ thống sẽ tự động gửi thông báo đến bệnh nhân nếu có tài khoản và lịch hẹn tương ứng.
-    </div>
+    <aside class="qt-note">
+        <i class="bi bi-info-circle" aria-hidden="true"></i>
+        <div>
+            <strong>Lưu ý khi điều chỉnh ca làm việc</strong><br>
+            Nếu ca đã có lịch hẹn, hãy xử lý các lịch hẹn liên quan bằng cách
+            đổi khung giờ hoặc hủy lịch trước khi thay đổi ca. Hệ thống sẽ gửi
+            thông báo trên website cho bệnh nhân có tài khoản được liên kết,
+            theo chức năng hiện có.
+        </div>
+    </aside>
 </div>
 @endsection

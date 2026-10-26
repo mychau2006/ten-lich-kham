@@ -5,269 +5,328 @@
 
 @section('noi-dung')
 <style>
-    .notice-shell {
-        max-width: 1100px;
+    .tb-page {
+        max-width: 1120px;
         margin: 0 auto;
-        padding: 8px 0 28px;
+        padding: 8px 0 36px;
+        color: #243247;
     }
 
-    .notice-header {
+    .tb-heading {
         display: flex;
-        align-items: center;
         justify-content: space-between;
-        gap: 16px;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 26px;
         flex-wrap: wrap;
-        margin-bottom: 22px;
     }
 
-    .notice-title {
+    .tb-heading h1 {
         margin: 0;
-        font-size: clamp(28px, 4vw, 38px);
-        font-weight: 800;
-        color: #172b49;
-        letter-spacing: -0.03em;
+        font-size: 30px;
+        line-height: 1.35;
+        font-weight: 750;
+        letter-spacing: -0.5px;
+        color: #1e3557;
     }
 
-    .notice-subtitle {
-        margin-top: 6px;
-        color: #6980a2;
+    .tb-heading p {
+        margin: 7px 0 0;
+        color: #64748b;
         font-size: 15px;
+        line-height: 1.6;
     }
 
-    .notice-stat {
-        display: flex;
+    .tb-count {
+        display: inline-flex;
         align-items: center;
         gap: 10px;
-        padding: 12px 16px;
-        border-radius: 16px;
-        background: linear-gradient(135deg, #edf5ff, #f5f8ff);
-        border: 1px solid #dfeafc;
-        color: #1d4d8f;
-        font-weight: 700;
+        padding: 11px 16px;
+        border: 1px solid #dbe7f5;
+        border-radius: 12px;
+        background: #f5f9ff;
+        color: #285ca8;
+        font-size: 14px;
+        font-weight: 650;
+        white-space: nowrap;
     }
 
-    .notice-stat .badge-round {
-        width: 36px;
-        height: 36px;
-        border-radius: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: #dfeeff;
-        color: #174a9f;
+    .tb-count i {
         font-size: 18px;
     }
 
-    .notice-card {
+    .tb-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .tb-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 21px 22px;
         background: #fff;
-        border: 1px solid #e5edf8;
-        border-radius: 18px;
-        box-shadow: 0 8px 24px rgba(20, 38, 68, 0.06);
-        overflow: hidden;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        transition: border-color .18s ease,
+                    box-shadow .18s ease;
     }
 
-    .notice-card + .notice-card {
-        margin-top: 16px;
+    .tb-item:hover {
+        border-color: #c7d8ef;
+        box-shadow: 0 5px 18px rgba(30, 53, 87, .06);
     }
 
-    .notice-card.unread {
-        border-color: #d8e7ff;
-        box-shadow: 0 12px 28px rgba(37, 88, 181, 0.08);
+    .tb-item.tb-unread {
+        background: #f8fbff;
+        border-color: #cbdcf4;
     }
 
-    .notice-card-body {
-        padding: 22px 22px 18px;
-    }
-
-    .notice-topline {
+    .tb-icon {
+        width: 44px;
+        height: 44px;
+        flex: 0 0 44px;
         display: flex;
         align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        background: #eaf2ff;
+        color: #2863b8;
+        font-size: 20px;
+    }
+
+    .tb-main {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .tb-title-row {
+        display: flex;
+        align-items: flex-start;
         justify-content: space-between;
         gap: 12px;
         flex-wrap: wrap;
-        margin-bottom: 12px;
-    }
-
-    .notice-bell {
-        width: 46px;
-        height: 46px;
-        border-radius: 14px;
-        background: linear-gradient(135deg, #eaf2ff, #dfeaff);
-        color: #245fbd;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 22px;
-        border: 1px solid #dfeaff;
-        flex-shrink: 0;
-    }
-
-    .notice-badge {
-        background: linear-gradient(135deg, #1d69d3, #2d8bff);
-        color: #fff;
-        border-radius: 999px;
-        font-size: 11px;
-        padding: 7px 12px;
-        font-weight: 700;
-        letter-spacing: 0.02em;
-    }
-
-    .notice-title-main {
-        margin: 0;
-        color: #1c2e4a;
-        font-size: 1.18rem;
-        font-weight: 800;
-    }
-
-    .notice-content {
-        margin: 0;
-        color: #4d607d;
-        line-height: 1.7;
-        white-space: pre-line;
-        font-size: 15px;
-    }
-
-    .notice-meta {
-        margin-top: 14px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        color: #7285a2;
-        font-size: 13px;
-        font-weight: 600;
-    }
-
-    .notice-empty {
-        background: #fff;
-        border: 1px solid #e4ebf6;
-        border-radius: 22px;
-        padding: 56px 24px;
-        text-align: center;
-        box-shadow: 0 14px 30px rgba(18, 35, 62, 0.04);
-    }
-
-    .notice-empty-icon {
-        width: 86px;
-        height: 86px;
-        margin: 0 auto 18px;
-        border-radius: 24px;
-        background: linear-gradient(135deg, #edf3ff, #e9f7ef);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #2c7b66;
-        font-size: 38px;
-    }
-
-    .notice-empty h5 {
-        font-size: 1.6rem;
-        font-weight: 800;
-        color: #1d2f4f;
         margin-bottom: 8px;
     }
 
-    .notice-empty p {
-        color: #657892;
+    .tb-title {
         margin: 0;
-        font-size: 15px;
-    }
-
-    .notice-actions {
-        margin-top: 22px;
-    }
-
-    .btn-modern-primary {
-        background: linear-gradient(135deg, #1e6fe8, #265dd5);
-        color: #fff;
-        border: none;
-        border-radius: 12px;
-        padding: 11px 18px;
+        color: #243b5a;
+        font-size: 17px;
         font-weight: 700;
-        box-shadow: 0 8px 18px rgba(38, 93, 213, 0.22);
+        line-height: 1.5;
+        overflow-wrap: anywhere;
     }
 
-    .btn-modern-primary:hover {
+    .tb-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 10px;
+        border-radius: 20px;
+        background: #e7f0ff;
+        color: #2459a6;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .tb-content {
+        margin: 0;
+        color: #475569;
+        font-size: 15px;
+        line-height: 1.75;
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+    }
+
+    .tb-time {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-top: 13px;
+        color: #718096;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .tb-time i {
+        font-size: 14px;
+    }
+
+    .tb-empty {
+        padding: 52px 24px;
+        text-align: center;
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+    }
+
+    .tb-empty-icon {
+        width: 66px;
+        height: 66px;
+        margin: 0 auto 17px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #f0f5fc;
+        color: #4776b7;
+        font-size: 28px;
+    }
+
+    .tb-empty h2 {
+        margin: 0 0 8px;
+        color: #243b5a;
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .tb-empty p {
+        max-width: 440px;
+        margin: 0 auto;
+        color: #64748b;
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .tb-footer {
+        display: flex;
+        justify-content: flex-start;
+        margin-top: 24px;
+    }
+
+    .tb-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 11px 17px;
+        border: 1px solid #2863b8;
+        border-radius: 10px;
+        background: #2863b8;
         color: #fff;
-        filter: brightness(1.03);
+        font-size: 14px;
+        font-weight: 650;
+        text-decoration: none;
+        transition: background .18s ease, border-color .18s ease;
+    }
+
+    .tb-btn:hover {
+        background: #204f96;
+        border-color: #204f96;
+        color: #fff;
     }
 
     @media (max-width: 768px) {
-        .notice-card-body {
-            padding: 18px 16px;
+        .tb-page {
+            padding-top: 2px;
         }
-        .notice-title-main {
-            font-size: 1.08rem;
+
+        .tb-heading {
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .tb-heading h1 {
+            font-size: 26px;
+        }
+
+        .tb-item {
+            gap: 12px;
+            padding: 17px 15px;
+        }
+
+        .tb-icon {
+            width: 38px;
+            height: 38px;
+            flex-basis: 38px;
+            font-size: 18px;
+        }
+
+        .tb-title {
+            font-size: 16px;
+        }
+
+        .tb-empty {
+            padding: 40px 18px;
+        }
+
+        .tb-footer .tb-btn {
+            width: 100%;
         }
     }
 </style>
 
-<div class="notice-shell">
-    <div class="notice-header">
+<div class="tb-page">
+    <header class="tb-heading">
         <div>
-            <h2 class="notice-title">Thông báo</h2>
-            <div class="notice-subtitle">
-                Theo dõi lịch khám, thay đổi ca và các cập nhật quan trọng từ phòng khám.
-            </div>
+            <h1>Thông báo</h1>
+            <p>
+                Cập nhật thông tin về lịch khám và những thay đổi liên quan đến lịch hẹn của bạn.
+            </p>
         </div>
 
-        <div class="notice-stat">
-            <div class="badge-round">
-                <i class="bi bi-bell-fill"></i>
-            </div>
+        <div class="tb-count">
+            <i class="bi bi-bell" aria-hidden="true"></i>
             <span>{{ $ds->count() }} thông báo</span>
         </div>
-    </div>
+    </header>
 
     @if (session('thanh_cong'))
-        <div class="alert alert-success border-0 shadow-sm rounded-4 px-3 py-3">
-            <i class="bi bi-check-circle-fill me-2"></i>
+        <div class="alert alert-success mb-4" role="status">
+            <i class="bi bi-check-circle-fill me-2" aria-hidden="true"></i>
             {{ session('thanh_cong') }}
         </div>
     @endif
 
     @if ($ds->isEmpty())
-        <div class="notice-empty">
-            <div class="notice-empty-icon">
-                <i class="bi bi-bell"></i>
+        <section class="tb-empty">
+            <div class="tb-empty-icon">
+                <i class="bi bi-bell" aria-hidden="true"></i>
             </div>
-            <h5>Chưa có thông báo</h5>
+
+            <h2>Chưa có thông báo</h2>
+
             <p>
-                Khi có thay đổi liên quan đến lịch khám, thông báo sẽ hiển thị tại đây.
+                Khi có thông tin mới hoặc thay đổi liên quan đến lịch khám,
+                thông báo sẽ được hiển thị tại đây.
             </p>
-        </div>
+        </section>
     @else
-        @foreach ($ds as $tb)
-            <article class="notice-card {{ !(bool) $tb->da_doc ? 'unread' : '' }}">
-                <div class="notice-card-body">
-                    <div class="notice-topline">
-                        <div class="d-flex align-items-center gap-3">
-                            <div class="notice-bell">
-                                <i class="bi bi-bell-fill"></i>
-                            </div>
-                            <div>
-                                <h5 class="notice-title-main">{{ $tb->tieu_de }}</h5>
-                            </div>
+        <div class="tb-list">
+            @foreach ($ds as $tb)
+                <article class="tb-item {{ !(bool) $tb->da_doc ? 'tb-unread' : '' }}">
+                    <div class="tb-icon">
+                        <i class="bi bi-bell-fill" aria-hidden="true"></i>
+                    </div>
+
+                    <div class="tb-main">
+                        <div class="tb-title-row">
+                            <h2 class="tb-title">{{ $tb->tieu_de }}</h2>
+
+                            @if (!(bool) $tb->da_doc)
+                                <span class="tb-badge">Mới</span>
+                            @endif
                         </div>
 
-                        @if (!(bool) $tb->da_doc)
-                            <span class="notice-badge">Mới</span>
-                        @endif
-                    </div>
+                        <p class="tb-content">{{ $tb->noi_dung }}</p>
 
-                    <p class="notice-content">{{ $tb->noi_dung }}</p>
-
-                    <div class="notice-meta">
-                        <i class="bi bi-clock-history"></i>
-                        <span>{{ \Carbon\Carbon::parse($tb->thoi_diem)->format('d/m/Y H:i') }}</span>
+                        <div class="tb-time">
+                            <i class="bi bi-clock" aria-hidden="true"></i>
+                            <time>
+                                {{ \Carbon\Carbon::parse($tb->thoi_diem)->format('d/m/Y H:i') }}
+                            </time>
+                        </div>
                     </div>
-                </div>
-            </article>
-        @endforeach
+                </article>
+            @endforeach
+        </div>
     @endif
 
-    <div class="notice-actions">
-        <a href="{{ route('lich-hen') }}" class="btn btn-modern-primary">
-            <i class="bi bi-calendar-check me-2"></i>
+    <div class="tb-footer">
+        <a href="{{ route('lich-hen') }}" class="tb-btn">
+            <i class="bi bi-calendar-check" aria-hidden="true"></i>
             Xem lịch khám của tôi
         </a>
     </div>
