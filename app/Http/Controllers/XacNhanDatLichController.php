@@ -42,11 +42,22 @@ class XacNhanDatLichController extends Controller
                 if (!$k) {
                     throw new DomainException('Khung giờ khám không tồn tại.');
                 }
-                $llv = DB::table('lich_lam_viec')->where('ma_lich', $k->ma_lich)->first();
-                if (Carbon::parse($llv->ngay_lam . ' ' . $k->gio_bat_dau)->isPast()) {
-                    throw new DomainException('Khung giờ này đã qua. Vui lòng chọn khung giờ khác.');
-                }
+            $llv = DB::table('lich_lam_viec')
+    ->where('ma_lich', $k->ma_lich)
+    ->first();
 
+if (!$llv) {
+    throw new DomainException('Không tìm thấy lịch làm việc của khung giờ này.');
+}
+
+$thoiDiemBatDau = Carbon::parse(
+    $llv->ngay_lam . ' ' . $k->gio_bat_dau,
+    'Asia/Ho_Chi_Minh'
+);
+
+if ($thoiDiemBatDau->lessThanOrEqualTo(now('Asia/Ho_Chi_Minh'))) {
+    throw new DomainException('Khung giờ này đã qua hoặc đã bắt đầu. Vui lòng chọn khung giờ khác.');
+}
                 // 3. Kiểm tra trùng lịch (chỉ xét lịch chưa hủy)
                 $trung = DB::table('lich_hen as h')
                     ->join('khung_gio_kham as kk', 'h.ma_khung_gio', '=', 'kk.ma_khung_gio')

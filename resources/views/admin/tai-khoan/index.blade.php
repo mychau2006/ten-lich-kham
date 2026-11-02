@@ -33,7 +33,6 @@
         font-size: 15px;
     }
 
-    /* Các nút điều hướng trên trang tài khoản */
     .account-page-actions {
         display: flex;
         flex-wrap: wrap;
@@ -43,13 +42,13 @@
 
     .account-page-actions .account-btn {
         display: inline-flex;
-        min-height: 42px;
+        min-height: 44px;
         align-items: center;
         justify-content: center;
-        padding: 10px 16px;
+        padding: 11px 18px;
         border-radius: 10px;
-        font-size: 13px;
-        font-weight: 650;
+        font-size: 14px;
+        font-weight: 700;
         text-decoration: none;
         transition: background .15s, border-color .15s, color .15s;
     }
@@ -73,7 +72,7 @@
     }
 
     .heading-icon {
-        color: #2563eb;
+        color: #1d4ed8;
         font-size: 24px;
     }
 
@@ -151,12 +150,15 @@
     }
 
     .account-btn-primary {
-        background: #2563eb;
+        border-color: #1d4ed8;
+        background: #1d4ed8;
         color: #fff;
+        font-weight: 700;
     }
 
     .account-btn-primary:hover {
-        background: #1d4ed8;
+        border-color: #1e40af;
+        background: #1e40af;
         color: #fff;
     }
 
@@ -172,25 +174,39 @@
     }
 
     .account-btn-lock {
-        min-width: 92px;
-        border-color: #fecaca;
-        background: #fff;
-        color: #dc2626;
+        min-width: 100px;
+        min-height: 42px;
+        padding: 10px 16px;
+        border: 1px solid #fecaca;
+        border-radius: 9px;
+        background: #fff1f2;
+        color: #b91c1c;
+        font-size: 14px;
+        font-weight: 700;
     }
 
     .account-btn-lock:hover {
-        background: #fff1f2;
+        border-color: #fca5a5;
+        background: #ffe4e6;
+        color: #991b1b;
     }
 
     .account-btn-unlock {
-        min-width: 92px;
-        border-color: #bbf7d0;
-        background: #fff;
-        color: #15803d;
+        min-width: 100px;
+        min-height: 42px;
+        padding: 10px 16px;
+        border: 1px solid #bbf7d0;
+        border-radius: 9px;
+        background: #f0fdf4;
+        color: #166534;
+        font-size: 14px;
+        font-weight: 700;
     }
 
     .account-btn-unlock:hover {
-        background: #f0fdf4;
+        border-color: #86efac;
+        background: #dcfce7;
+        color: #14532d;
     }
 
     .account-btn:disabled {
@@ -261,10 +277,10 @@
     .account-table thead th {
         padding: 15px 18px;
         border-top: 1px solid #edf1f6;
-        border-bottom: 1px solid #e5ebf3;
-        background: #f8fafc;
-        color: #64748b;
-        font-size: 11px;
+        border-bottom: 1px solid #dbe3ee;
+        background: #f1f5f9;
+        color: #475569;
+        font-size: 12px;
         font-weight: 750;
         letter-spacing: .045em;
         text-transform: uppercase;
@@ -407,8 +423,8 @@
     }
 
     .account-pagination-current {
-        border-color: #2563eb;
-        background: #2563eb;
+        border-color: #1d4ed8;
+        background: #1d4ed8;
         color: #fff;
         font-weight: 700;
     }
@@ -567,22 +583,6 @@
         <h1>Quản lý tài khoản</h1>
         <p>Quản lý thông tin, vai trò và trạng thái tài khoản.</p>
 
-        <div class="account-page-actions">
-
-            <a
-                href="{{ route('admin.chuyen-khoa.index') }}"
-                class="account-btn account-btn-light"
-            >
-                Quản lý chuyên khoa
-            </a>
-
-            <a
-                href="{{ route('admin.bac-si.index') }}"
-                class="account-btn account-btn-light"
-            >
-                Quản lý nhân viên
-            </a>
-        </div>
     </header>
 
     @if (session('thong_bao'))

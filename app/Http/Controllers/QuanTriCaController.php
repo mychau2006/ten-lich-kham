@@ -15,22 +15,49 @@ class QuanTriCaController extends Controller
         abort_unless(Auth::check() && Auth::user()->vai_tro === 'admin', 403, 'Bạn không có quyền truy cập trang này.');
     }
 
-    public function danhSach()
+    public function danhSach(Request $request)
     {
         $this->chiAdmin();
 
-        $ds = DB::table('lich_lam_viec as l')
+        $request->validate([
+            'ten_bs' => 'nullable|string|max:100',
+            'ngay_lam' => 'nullable|date',
+        ]);
+
+        $tenBs = trim((string) $request->query('ten_bs', ''));
+        $ngayLam = $request->query('ngay_lam');
+
+        $query = DB::table('lich_lam_viec as l')
             ->join('ca_lam_viec as c', 'l.ma_ca', '=', 'c.ma_ca')
             ->join('bac_si as b', 'l.ma_bs', '=', 'b.ma_bs')
             ->join('nhan_vien as n', 'b.ma_nv', '=', 'n.ma_nv')
             ->join('phong_kham as p', 'l.ma_phong', '=', 'p.ma_phong')
-            ->where('l.ngay_lam', '>=', Carbon::today()->toDateString())
-            ->orderBy('l.ngay_lam')->orderBy('c.gio_bat_dau')
-            ->select('l.ma_lich', 'l.ngay_lam', 'c.ten_ca', 'n.ho_ten', 'p.ten_phong',
-                DB::raw("(select count(*) from lich_hen h join khung_gio_kham k on h.ma_khung_gio = k.ma_khung_gio where k.ma_lich = l.ma_lich and h.trang_thai = 'da_dat') as so_lich_hen"))
+            ->where('l.ngay_lam', '>=', Carbon::today()->toDateString());
+
+        // Lọc theo tên bác sĩ nếu người dùng đã nhập.
+        if ($tenBs !== '') {
+            $query->where('n.ho_ten', 'like', '%' . $tenBs . '%');
+        }
+
+        // Lọc theo ngày làm nếu người dùng đã chọn.
+        if (!empty($ngayLam)) {
+            $query->whereDate('l.ngay_lam', $ngayLam);
+        }
+
+        $ds = $query
+            ->orderBy('l.ngay_lam')
+            ->orderBy('c.gio_bat_dau')
+            ->select(
+                'l.ma_lich',
+                'l.ngay_lam',
+                'c.ten_ca',
+                'n.ho_ten',
+                'p.ten_phong',
+                DB::raw("(select count(*) from lich_hen h join khung_gio_kham k on h.ma_khung_gio = k.ma_khung_gio where k.ma_lich = l.ma_lich and h.trang_thai = 'da_dat') as so_lich_hen")
+            )
             ->get();
 
-        return view('quan-tri.ca-danh-sach', compact('ds'));
+        return view('quan-tri.ca-danh-sach', compact('ds', 'tenBs', 'ngayLam'));
     }
 
     public function chiTiet(string $maLich)

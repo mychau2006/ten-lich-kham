@@ -37,4 +37,13 @@ class LichHen extends Model
             'ma_khung_gio'
         );
     }
+
+    public function benhNhan()
+    {
+        return $this->belongsTo(
+            BenhNhan::class,
+            'ma_bn',
+            'ma_bn'
+        );
+    }
 }

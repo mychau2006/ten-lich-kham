@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -16,6 +17,8 @@
             margin: 0;
             font-family: Arial, sans-serif;
         }
+
+        /* ==================== MENU TRÊN CÙNG ==================== */
 
         .topbar {
             background: #dbe8fb;
@@ -102,6 +105,8 @@
             border-color: #1f5ab8;
             color: #fff;
         }
+
+        /* ==================== MENU TÀI KHOẢN ==================== */
 
         .tai-khoan {
             position: relative;
@@ -204,7 +209,7 @@
             color: #fff;
         }
 
-        /* Bổ sung: số thông báo chưa đọc */
+        /* Số thông báo chưa đọc */
         .so-thong-bao {
             display: inline-flex;
             align-items: center;
@@ -219,6 +224,161 @@
             font-size: 12px;
             font-weight: 700;
         }
+
+        /* ==================== THANH BÊN 3 TRANG QUẢN LÝ ==================== */
+
+        .admin-quan-ly-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 24px 24px 24px 12px;
+}
+
+        .admin-quan-ly-sidebar {
+            flex: 0 0 250px;
+            width: 250px;
+            min-width: 0;
+            align-self: stretch;
+            min-height: 430px;
+            padding: 18px 12px;
+            background: #edf2ff;
+            border: 1px solid #d6e0f5;
+            border-radius: 18px;
+            box-shadow: 0 4px 16px rgba(65, 91, 145, .07);
+            transition: width .25s ease, flex-basis .25s ease;
+        }
+
+        .admin-sidebar-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 2px 10px 18px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #d8e1f2;
+            color: #405b91;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .admin-sidebar-heading i {
+            font-size: 21px;
+            color: #718ac4;
+            flex-shrink: 0;
+        }
+
+        .admin-sidebar-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 38px;
+            margin-bottom: 14px;
+            border: 1px solid #d4def3;
+            border-radius: 10px;
+            background: #fff;
+            color: #536b9b;
+            cursor: pointer;
+            transition: background .2s, color .2s;
+        }
+
+        .admin-sidebar-toggle:hover {
+            background: #dce7ff;
+            color: #254f9a;
+        }
+
+        .admin-sidebar-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .admin-sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 48px;
+            padding: 11px 13px;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            color: #435779;
+            background: transparent;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            transition: background .2s, color .2s, border-color .2s;
+        }
+
+        .admin-sidebar-link i {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            min-width: 22px;
+            font-size: 19px;
+        }
+
+        .admin-sidebar-link:hover {
+            background: #e1eaff;
+            border-color: #d0def8;
+            color: #244f9e;
+        }
+
+        .admin-sidebar-link.active {
+            background: #d7e4ff;
+            border-color: #b9cdf6;
+            color: #214e9b;
+            box-shadow: 0 3px 8px rgba(65, 105, 190, .08);
+        }
+
+        .admin-sidebar-link.active i {
+            color: #315fba;
+        }
+
+        .admin-quan-ly-main {
+            flex: 1 1 0;
+            min-width: 0;
+            padding: 0;
+        }
+
+        /* Trạng thái thu gọn */
+        .admin-quan-ly-layout.sidebar-collapsed .admin-quan-ly-sidebar {
+            flex-basis: 76px;
+            width: 76px;
+            padding-right: 9px;
+            padding-left: 9px;
+        }
+
+        .admin-quan-ly-layout.sidebar-collapsed .admin-sidebar-heading {
+            justify-content: center;
+            padding-right: 0;
+            padding-left: 0;
+        }
+
+        .admin-quan-ly-layout.sidebar-collapsed .admin-sidebar-heading span,
+        .admin-quan-ly-layout.sidebar-collapsed .admin-sidebar-link span {
+            display: none;
+        }
+
+        .admin-quan-ly-layout.sidebar-collapsed .admin-sidebar-link {
+            justify-content: center;
+            padding-right: 8px;
+            padding-left: 8px;
+        }
+
+        .admin-quan-ly-layout.sidebar-collapsed .admin-sidebar-link i {
+            font-size: 21px;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
 
         @media (max-width: 768px) {
             .topbar .container-xl {
@@ -241,6 +401,45 @@
             .menu-tai-khoan {
                 width: min(258px, calc(100vw - 24px));
             }
+
+            .admin-quan-ly-layout {
+                gap: 12px;
+                padding: 16px 10px;
+            }
+
+            .admin-quan-ly-sidebar {
+                flex-basis: 76px;
+                width: 76px;
+                padding: 12px 8px;
+            }
+
+            .admin-sidebar-heading {
+                justify-content: center;
+                padding: 2px 0 14px;
+            }
+
+            .admin-sidebar-heading span,
+            .admin-sidebar-link span {
+                display: none;
+            }
+
+            .admin-sidebar-link {
+                justify-content: center;
+                padding: 10px 6px;
+            }
+
+            .admin-sidebar-link i {
+                font-size: 21px;
+            }
+
+            .admin-sidebar-toggle {
+                min-height: 36px;
+            }
+
+            .admin-quan-ly-layout.sidebar-collapsed .admin-quan-ly-sidebar {
+                flex-basis: 64px;
+                width: 64px;
+            }
         }
     </style>
 
@@ -253,8 +452,20 @@
         $vaiTro = auth()->check() ? auth()->user()->vai_tro : null;
 
         /*
-         * Bổ sung: đếm thông báo chưa đọc của tài khoản đang đăng nhập.
-         * Dùng try/catch để tránh làm hỏng giao diện nếu bảng chưa tồn tại.
+         * Chỉ hiển thị sidebar tại 3 trang danh sách quản lý.
+         * Các trang khác tiếp tục sử dụng layout bình thường.
+         */
+        $hienSidebarQuanLy = auth()->check()
+            && $vaiTro === 'admin'
+            && request()->routeIs(
+                'admin.tai-khoan.index',
+                'admin.chuyen-khoa.index',
+                'admin.bac-si.index'
+            );
+
+        /*
+         * Đếm thông báo chưa đọc của bệnh nhân.
+         * Tránh làm hỏng giao diện nếu bảng chưa tồn tại.
          */
         $soThongBaoChuaDoc = 0;
 
@@ -294,13 +505,18 @@
                             Lịch làm việc
                         </a>
 
+                        <a href="{{ route('qt.lich-hen.ds') }}"
+                           class="{{ request()->routeIs('qt.lich-hen.*') ? 'on' : '' }}">
+                            <i class="bi bi-calendar-check me-2"></i>
+                            Quản lý lịch hẹn
+                        </a>
+
                         <a href="{{ route('admin.tai-khoan.index') }}"
                            class="{{ request()->routeIs('admin.tai-khoan.*') ? 'on' : '' }}">
                             <i class="bi bi-gear-fill me-2"></i>
                             Quản lý tài khoản
                         </a>
 
-                        {{-- Bổ sung bước 6: quản trị ca làm việc --}}
                         <a href="{{ route('qt.ca') }}"
                            class="{{ request()->routeIs('qt.ca*') ? 'on' : '' }}">
                             <i class="bi bi-calendar2-check me-2"></i>
@@ -318,7 +534,7 @@
                             Lịch khám
                         </a>
 
-                        {{-- Bổ sung bước 6: thông báo của bệnh nhân --}}
+                        {{-- Thông báo của bệnh nhân --}}
                         <a href="{{ route('thong-bao') }}"
                            class="{{ request()->routeIs('thong-bao') ? 'on' : '' }}">
                             <i class="bi bi-bell me-2"></i>
@@ -416,11 +632,115 @@
         </div>
     </header>
 
-    <main class="container-xl py-4">
-        @yield('noi-dung')
-    </main>
+    @if ($hienSidebarQuanLy)
+        <div class="admin-quan-ly-layout" id="adminQuanLyLayout">
+
+            {{-- Thanh bên trái --}}
+            <aside class="admin-quan-ly-sidebar" aria-label="Menu quản lý">
+                <div class="admin-sidebar-heading">
+                    <i class="bi bi-grid-1x2-fill"></i>
+                    <span>Quản lý</span>
+                </div>
+
+                <button type="button"
+                        class="admin-sidebar-toggle"
+                        id="adminSidebarToggle"
+                        aria-label="Thu gọn hoặc mở rộng thanh bên"
+                        aria-expanded="true"
+                        title="Thu gọn hoặc mở rộng">
+                    <i class="bi bi-layout-sidebar-inset"></i>
+                </button>
+
+                <nav class="admin-sidebar-links" aria-label="Các trang quản lý">
+                    <a href="{{ route('admin.tai-khoan.index') }}"
+                       class="admin-sidebar-link {{ request()->routeIs('admin.tai-khoan.index') ? 'active' : '' }}"
+                       title="Quản lý tài khoản"
+                       @if(request()->routeIs('admin.tai-khoan.index')) aria-current="page" @endif>
+                        <i class="bi bi-person-gear"></i>
+                        <span>Quản lý tài khoản</span>
+                    </a>
+
+                    <a href="{{ route('admin.chuyen-khoa.index') }}"
+                       class="admin-sidebar-link {{ request()->routeIs('admin.chuyen-khoa.index') ? 'active' : '' }}"
+                       title="Quản lý chuyên khoa"
+                       @if(request()->routeIs('admin.chuyen-khoa.index')) aria-current="page" @endif>
+                        <i class="bi bi-hospital"></i>
+                        <span>Quản lý chuyên khoa</span>
+                    </a>
+
+                    <a href="{{ route('admin.bac-si.index') }}"
+                       class="admin-sidebar-link {{ request()->routeIs('admin.bac-si.index') ? 'active' : '' }}"
+                       title="Quản lý nhân viên"
+                       @if(request()->routeIs('admin.bac-si.index')) aria-current="page" @endif>
+                        <i class="bi bi-people"></i>
+                        <span>Quản lý nhân viên</span>
+                    </a>
+                </nav>
+            </aside>
+
+            {{-- Nội dung trang tự giãn theo chiều rộng còn lại --}}
+            <main class="admin-quan-ly-main">
+                @yield('noi-dung')
+            </main>
+        </div>
+    @else
+        {{-- Các trang khác giữ nguyên bố cục cũ --}}
+        <main class="container-xl py-4">
+            @yield('noi-dung')
+        </main>
+    @endif
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const layout = document.getElementById('adminQuanLyLayout');
+            const toggle = document.getElementById('adminSidebarToggle');
+
+            // Chỉ chạy trên 3 trang quản lý có thanh bên.
+            if (!layout || !toggle) {
+                return;
+            }
+
+            const storageKey = 'adminQuanLySidebarCollapsed';
+
+            function capNhatTrangThaiThuGon(isCollapsed) {
+                layout.classList.toggle('sidebar-collapsed', isCollapsed);
+                toggle.setAttribute('aria-expanded', String(!isCollapsed));
+
+                toggle.innerHTML = isCollapsed
+                    ? '<i class="bi bi-layout-sidebar"></i>'
+                    : '<i class="bi bi-layout-sidebar-inset"></i>';
+
+                toggle.title = isCollapsed
+                    ? 'Mở rộng thanh bên'
+                    : 'Thu gọn thanh bên';
+            }
+
+            // Khôi phục trạng thái thu gọn trước đó nếu trình duyệt cho phép.
+            try {
+                capNhatTrangThaiThuGon(
+                    localStorage.getItem(storageKey) === 'true'
+                );
+            } catch (e) {
+                capNhatTrangThaiThuGon(false);
+            }
+
+            toggle.addEventListener('click', function () {
+                const isCollapsed =
+                    !layout.classList.contains('sidebar-collapsed');
+
+                capNhatTrangThaiThuGon(isCollapsed);
+
+                try {
+                    localStorage.setItem(storageKey, String(isCollapsed));
+                } catch (e) {
+                    // Sidebar vẫn hoạt động nếu không lưu được trạng thái.
+                }
+            });
+        });
+    </script>
+
     @stack('script')
 </body>
 </html>

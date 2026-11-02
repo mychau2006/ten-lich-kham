@@ -1,25 +1,38 @@
 <?php
 
-use App\Http\Controllers\Admin\AdminTaiKhoanController;
-use App\Http\Controllers\Admin\AdminChuyenKhoaController;
+use Illuminate\Support\Facades\Route;
+
 use App\Http\Controllers\DangKyController;
+use App\Http\Controllers\DangNhapController;
 use App\Http\Controllers\DatLichController;
 use App\Http\Controllers\XacNhanDatLichController;
-use App\Http\Controllers\DangNhapController;
 use App\Http\Controllers\HoSoController;
 use App\Http\Controllers\TrangTamController;
 use App\Http\Controllers\HuyLichController;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ThongBaoController;
+use App\Http\Controllers\QuanTriCaController;
+use App\Http\Controllers\QuanTriLichHenController;
+
+use App\Http\Controllers\Admin\AdminTaiKhoanController;
+use App\Http\Controllers\Admin\AdminChuyenKhoaController;
 use App\Http\Controllers\Admin\AdminBacSiController;
 use App\Http\Controllers\Admin\AdminLichLamViecController;
-use App\Http\Controllers\QuanTriCaController;
-use App\Http\Controllers\ThongBaoController;
+use App\Http\Controllers\LeTanController;
+use App\Http\Controllers\BacSiController;
+use App\Http\Controllers\PhieuKhamController;
 
-// Trang chủ phòng khám
+// =====================================================
+// TRANG CHỦ
+// =====================================================
+
 Route::view('/', 'trang-chu')
     ->name('trang-chu');
 
-// Trang đặt lịch khám
+
+// =====================================================
+// ĐẶT LỊCH KHÁM
+// =====================================================
+
 Route::get('/dat-lich', [DatLichController::class, 'index'])
     ->name('dat-lich');
 
@@ -35,32 +48,38 @@ Route::post('/dat-lich', [XacNhanDatLichController::class, 'store'])
     ->middleware(['auth', 'vai_tro:benh_nhan'])
     ->name('dat-lich.xac-nhan');
 
-// Hồ sơ bệnh nhân
-Route::get('/ho-so/them', [HoSoController::class, 'create'])
-    ->middleware(['auth', 'vai_tro:benh_nhan'])
-    ->name('ho-so.them');
 
-Route::post('/ho-so', [HoSoController::class, 'store'])
-    ->middleware(['auth', 'vai_tro:benh_nhan'])
-    ->name('ho-so.luu');
+// =====================================================
+// HỒ SƠ BỆNH NHÂN
+// =====================================================
 
-Route::get('/ho-so', [HoSoController::class, 'index'])
-    ->middleware(['auth', 'vai_tro:benh_nhan'])
-    ->name('ho-so.index');
+Route::middleware(['auth', 'vai_tro:benh_nhan'])->group(function () {
 
-Route::get('/ho-so/cap-nhat-thong-tin', [HoSoController::class, 'capNhatBanThan'])
-    ->middleware(['auth', 'vai_tro:benh_nhan'])
-    ->name('ho-so.cap-nhat-thong-tin');
+    Route::get('/ho-so/them', [HoSoController::class, 'create'])
+        ->name('ho-so.them');
 
-Route::get('/ho-so/{maBn}/sua', [HoSoController::class, 'edit'])
-    ->middleware(['auth', 'vai_tro:benh_nhan'])
-    ->name('ho-so.sua');
+    Route::post('/ho-so', [HoSoController::class, 'store'])
+        ->name('ho-so.luu');
 
-Route::put('/ho-so/{maBn}', [HoSoController::class, 'update'])
-    ->middleware(['auth', 'vai_tro:benh_nhan'])
-    ->name('ho-so.cap-nhat');
+    Route::get('/ho-so', [HoSoController::class, 'index'])
+        ->name('ho-so.index');
 
-// Đăng nhập, đăng xuất
+    Route::get('/ho-so/cap-nhat-thong-tin', [HoSoController::class, 'capNhatBanThan'])
+        ->name('ho-so.cap-nhat-thong-tin');
+
+    Route::get('/ho-so/{maBn}/sua', [HoSoController::class, 'edit'])
+        ->name('ho-so.sua');
+
+    Route::put('/ho-so/{maBn}', [HoSoController::class, 'update'])
+        ->name('ho-so.cap-nhat');
+
+});
+
+
+// =====================================================
+// ĐĂNG NHẬP, ĐĂNG XUẤT
+// =====================================================
+
 Route::get('/dang-nhap', [DangNhapController::class, 'hienThi'])
     ->name('dang-nhap');
 
@@ -70,127 +89,277 @@ Route::post('/dang-nhap', [DangNhapController::class, 'dangNhap'])
 Route::post('/dang-xuat', [DangNhapController::class, 'dangXuat'])
     ->name('dang-xuat');
 
-// Đăng ký tài khoản
+
+// =====================================================
+// ĐĂNG KÝ TÀI KHOẢN
+// =====================================================
+
 Route::get('/dang-ky', [DangKyController::class, 'hienThi'])
     ->name('dang-ky');
 
 Route::post('/dang-ky', [DangKyController::class, 'dangKy'])
     ->name('dang-ky.xu-ly');
 
-// Lịch hẹn của bệnh nhân
-Route::get('/lich-hen-cua-toi', [TrangTamController::class, 'lichHen'])
-    ->middleware(['auth', 'vai_tro:benh_nhan'])
-    ->name('lich-hen');
 
-Route::post('/lich-hen/{maLichHen}/huy', [HuyLichController::class, 'huy'])
-->middleware(['auth', 'vai_tro:benh_nhan'])
-    ->name('lich-hen.huy');
+// =====================================================
+// ĐĂNG NHẬP NHÂN VIÊN
+// =====================================================
 
-// Quản lý tài khoản: chỉ Admin
-Route::get('/admin/tai-khoan', [AdminTaiKhoanController::class, 'index'])
-    ->middleware(['auth', 'vai_tro:admin'])
-    ->name('admin.tai-khoan.index');
- 
-
-Route::patch('/admin/tai-khoan/{maTk}/trang-thai', [
-    AdminTaiKhoanController::class,
-    'doiTrangThai'
-])
-    ->middleware(['auth', 'vai_tro:admin'])
-    ->name('admin.tai-khoan.doi-trang-thai');
-
-    Route::get('/dang-nhap-nhan-vien', function () {
+Route::get('/dang-nhap-nhan-vien', function () {
     return view('dang-nhap-nhan-vien');
 })->name('dang-nhap-nhan-vien');
 
 
-Route::get('/admin/tai-khoan/tao', [
-    AdminTaiKhoanController::class,
-    'create'
-])
-    ->middleware(['auth', 'vai_tro:admin'])
-    ->name('admin.tai-khoan.create');
+// =====================================================
+// LỊCH HẸN CỦA BỆNH NHÂN
+// =====================================================
 
-Route::post('/admin/tai-khoan', [
-    AdminTaiKhoanController::class,
-    'store'
-])
-    ->middleware(['auth', 'vai_tro:admin'])
-    ->name('admin.tai-khoan.store');
+Route::middleware(['auth', 'vai_tro:benh_nhan'])->group(function () {
 
-    // Quản lý chuyên khoa: chỉ Admin
-Route::get('/admin/chuyen-khoa', [
-    AdminChuyenKhoaController::class,
-    'index'
-])
-    ->middleware(['auth', 'vai_tro:admin'])
-    ->name('admin.chuyen-khoa.index');
+    Route::get('/lich-hen-cua-toi', [TrangTamController::class, 'lichHen'])
+        ->name('lich-hen');
 
-Route::post('/admin/chuyen-khoa', [
-    AdminChuyenKhoaController::class,
-    'store'
-])
-    ->middleware(['auth', 'vai_tro:admin'])
-    ->name('admin.chuyen-khoa.store');
+    Route::post('/lich-hen/{maLichHen}/huy', [HuyLichController::class, 'huy'])
+        ->name('lich-hen.huy');
 
-Route::put('/admin/chuyen-khoa/{maCk}', [
-    AdminChuyenKhoaController::class,
-    'update'
-])
-    ->middleware(['auth', 'vai_tro:admin'])
-    ->name('admin.chuyen-khoa.update');
+});
 
-    Route::get('/admin/bac-si', [AdminBacSiController::class, 'index'])
-    ->middleware(['auth', 'vai_tro:admin'])
-    ->name('admin.bac-si.index');
 
-Route::put('/admin/bac-si/{maBs}', [AdminBacSiController::class, 'update'])
-    ->middleware(['auth', 'vai_tro:admin'])
-    ->name('admin.bac-si.update');
+// =====================================================
+// THÔNG BÁO CỦA BỆNH NHÂN
+// =====================================================
 
-    Route::put('/admin/nhan-vien/{maNv}', [
-    AdminBacSiController::class,
-    'updateNhanVien'
-])
-    ->middleware(['auth', 'vai_tro:admin'])
-    ->name('admin.nhan-vien.update');
-
-    
-Route::get('/admin/lich-lam-viec', [
-    AdminLichLamViecController::class,
-    'index'
-])
-    ->middleware(['auth', 'vai_tro:admin'])
-    ->name('admin.lich-lam-viec.index');
-
- Route::post('/admin/lich-lam-viec', [
-    AdminLichLamViecController::class,
-    'store'
-])
-    ->middleware(['auth', 'vai_tro:admin'])
-    ->name('admin.lich-lam-viec.store');
-
-    Route::post('/admin/lich-lam-viec/toggle', [
-    AdminLichLamViecController::class,
-    'toggle'
-])
-    ->middleware(['auth', 'vai_tro:admin'])
-    ->name('admin.lich-lam-viec.toggle');
-
-  // Thông báo của bệnh nhân
 Route::get('/thong-bao', [ThongBaoController::class, 'index'])
+    ->middleware(['auth', 'vai_tro:benh_nhan'])
     ->name('thong-bao');
 
-// Quản trị ca làm việc và xử lý lịch hẹn
-Route::prefix('quan-tri')->group(function () {
-    Route::get('/ca-lam-viec', [QuanTriCaController::class, 'danhSach'])
-        ->name('qt.ca');
 
-    Route::get('/ca-lam-viec/{maLich}', [QuanTriCaController::class, 'chiTiet'])
-        ->name('qt.ca.chi-tiet');
-Route::post('/lich-hen/{maLichHen}/huy', [QuanTriCaController::class, 'huy'])
-        ->name('qt.lich-hen.huy');
+// =====================================================
+// QUẢN LÝ TÀI KHOẢN ADMIN
+// =====================================================
 
-    Route::post('/lich-hen/{maLichHen}/doi', [QuanTriCaController::class, 'doi'])
-        ->name('qt.lich-hen.doi');
+Route::middleware(['auth', 'vai_tro:admin'])->group(function () {
+
+    Route::get('/admin/tai-khoan', [AdminTaiKhoanController::class, 'index'])
+        ->name('admin.tai-khoan.index');
+
+    Route::patch('/admin/tai-khoan/{maTk}/trang-thai', [
+        AdminTaiKhoanController::class,
+        'doiTrangThai'
+    ])->name('admin.tai-khoan.doi-trang-thai');
+
+    Route::get('/admin/tai-khoan/tao', [
+        AdminTaiKhoanController::class,
+        'create'
+    ])->name('admin.tai-khoan.create');
+
+    Route::post('/admin/tai-khoan', [
+        AdminTaiKhoanController::class,
+        'store'
+    ])->name('admin.tai-khoan.store');
+
+
+    // =================================================
+    // QUẢN LÝ CHUYÊN KHOA
+    // =================================================
+
+    Route::get('/admin/chuyen-khoa', [
+        AdminChuyenKhoaController::class,
+        'index'
+    ])->name('admin.chuyen-khoa.index');
+
+    Route::post('/admin/chuyen-khoa', [
+        AdminChuyenKhoaController::class,
+        'store'
+    ])->name('admin.chuyen-khoa.store');
+
+    Route::put('/admin/chuyen-khoa/{maCk}', [
+        AdminChuyenKhoaController::class,
+        'update'
+    ])->name('admin.chuyen-khoa.update');
+
+
+    // =================================================
+    // QUẢN LÝ BÁC SĨ VÀ NHÂN VIÊN
+    // =================================================
+
+    Route::get('/admin/bac-si', [
+        AdminBacSiController::class,
+        'index'
+    ])->name('admin.bac-si.index');
+
+    Route::put('/admin/bac-si/{maBs}', [
+        AdminBacSiController::class,
+        'update'
+    ])->name('admin.bac-si.update');
+
+    Route::put('/admin/nhan-vien/{maNv}', [
+        AdminBacSiController::class,
+        'updateNhanVien'
+    ])->name('admin.nhan-vien.update');
+
+
+    // =================================================
+    // QUẢN LÝ LỊCH LÀM VIỆC
+    // =================================================
+
+    Route::get('/admin/lich-lam-viec', [
+        AdminLichLamViecController::class,
+        'index'
+    ])->name('admin.lich-lam-viec.index');
+
+    Route::post('/admin/lich-lam-viec', [
+        AdminLichLamViecController::class,
+        'store'
+    ])->name('admin.lich-lam-viec.store');
+
+    Route::post('/admin/lich-lam-viec/toggle', [
+        AdminLichLamViecController::class,
+        'toggle'
+    ])->name('admin.lich-lam-viec.toggle');
+
+});
+
+
+// =====================================================
+// QUẢN TRỊ CA LÀM VIỆC VÀ QUẢN LÝ LỊCH HẸN
+// =====================================================
+
+Route::prefix('quan-tri')
+    ->middleware(['auth', 'vai_tro:admin'])
+    ->group(function () {
+
+        // Danh sách ca làm việc
+        Route::get('/ca-lam-viec', [
+            QuanTriCaController::class,
+            'danhSach'
+        ])->name('qt.ca');
+
+        // Chi tiết ca làm việc
+        Route::get('/ca-lam-viec/{maLich}', [
+            QuanTriCaController::class,
+            'chiTiet'
+        ])->name('qt.ca.chi-tiet');
+
+
+        // Hủy lịch hẹn trong quá trình quản trị ca
+        Route::post('/lich-hen/{maLichHen}/huy', [
+            QuanTriCaController::class,
+            'huy'
+        ])->name('qt.lich-hen.huy');
+
+        // Đổi lịch hẹn trong quá trình quản trị ca
+        Route::post('/lich-hen/{maLichHen}/doi', [
+            QuanTriCaController::class,
+            'doi'
+        ])->name('qt.lich-hen.doi');
+
+
+        // Danh sách quản lý lịch hẹn
+        Route::get('/lich-hen', [
+            QuanTriLichHenController::class,
+            'danhSach'
+        ])->name('qt.lich-hen.ds');
+
+        // Chi tiết lịch hẹn
+        Route::get('/lich-hen/{maLichHen}', [
+            QuanTriLichHenController::class,
+            'chiTiet'
+        ])->name('qt.lich-hen.ct');
+
+    });
+
+
+// =====================================================
+// GIAO DIỆN LỄ TÂN
+// =====================================================
+
+Route::middleware(['auth', 'vai_tro:le_tan'])->group(function () {
+
+    // Trang tổng quan lễ tân
+    Route::get('/le-tan', [LeTanController::class, 'tongQuan'])
+        ->name('le-tan.tong-quan');
+
+    // Danh sách hàng đợi khám
+    Route::get('/le-tan/hang-doi', [LeTanController::class, 'hangDoi'])
+        ->name('le-tan.hang-doi');
+
+    // Xác nhận bệnh nhân đã đến
+    Route::post(
+        '/le-tan/hang-doi/{maLichHen}/xac-nhan-den',
+        [LeTanController::class, 'xacNhanDen']
+    )->name('le-tan.xac-nhan-den');
+
+    // FR13: Đánh dấu bệnh nhân vắng mặt
+    Route::post(
+        '/le-tan/hang-doi/{maLichHen}/vang-mat',
+        [LeTanController::class, 'danhDauVangMat']
+    )->name('le-tan.vang-mat');
+
+    // Đánh dấu hoặc bỏ ưu tiên cho lịch hẹn
+    Route::post(
+        '/le-tan/hang-doi/{maLichHen}/doi-uu-tien',
+        [LeTanController::class, 'doiUuTien']
+    )->name('le-tan.doi-uu-tien');
+
+    // FR14: Đặt lịch khám hộ tại quầy
+Route::get(
+    '/le-tan/dat-lich',
+    [LeTanController::class, 'datLichTaiQuay']
+)->name('le-tan.dat-lich');
+
+Route::post(
+    '/le-tan/dat-lich',
+    [LeTanController::class, 'luuDatLichTaiQuay']
+)->name('le-tan.dat-lich.luu');
+
+Route::post(
+    '/le-tan/dat-lich/benh-nhan-moi',
+    [LeTanController::class, 'taoBenhNhanTaiQuay']
+)->name('le-tan.dat-lich.benh-nhan-moi');
+
+});
+
+// =====================================================
+// GIAO DIỆN BÁC SĨ
+// =====================================================
+
+Route::middleware(['auth', 'vai_tro:bac_si'])->group(function () {
+
+    // Trang tổng quan bác sĩ
+    Route::get('/bac-si', [
+        BacSiController::class,
+        'tongQuan'
+    ])->name('bac-si.tong-quan');
+
+    // FR16: Xem lịch làm việc cá nhân
+    Route::get('/bac-si/lich-lam-viec', [
+        BacSiController::class,
+        'lichLamViec'
+    ])->name('bac-si.lich-lam-viec');
+
+// FR17: Danh sách chờ khám
+Route::get('/bac-si/danh-sach-cho', [
+    BacSiController::class,
+    'danhSachCho'
+])->name('bac-si.danh-sach-cho');
+
+// FR17: Gọi bệnh nhân tiếp theo
+Route::post('/bac-si/goi-benh-nhan-tiep-theo', [
+    BacSiController::class,
+    'goiBenhNhanTiepTheo'
+])->name('bac-si.goi-benh-nhan-tiep-theo');
+
+// Lập phiếu khám
+Route::get('/bac-si/phieu-kham/{maLichHen}', [
+    PhieuKhamController::class,
+    'create'
+])->name('bac-si.phieu-kham.create');
+
+// Lưu phiếu khám
+Route::post('/bac-si/phieu-kham/{maLichHen}', [
+    PhieuKhamController::class,
+    'store'
+])->name('bac-si.phieu-kham.store');
+
 });

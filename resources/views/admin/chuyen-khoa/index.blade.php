@@ -6,9 +6,10 @@
 @push('css')
 <style>
     .ck-page {
-        max-width: 1400px;
-        margin: 0 auto;
-        padding: 28px 24px 40px;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 28px 12px 40px;
         color: #17345d;
     }
 
@@ -22,7 +23,7 @@
         align-items: center;
         justify-content: space-between;
         gap: 16px;
-        margin-bottom: 18px;
+        margin-bottom: 24px;
     }
 
     .ck-title h1 {
@@ -30,21 +31,14 @@
         font-size: 28px;
         font-weight: 750;
         letter-spacing: -.4px;
+        color: #17345d;
     }
 
     .ck-title p {
         margin: 0;
         color: #64748b;
         font-size: 14px;
-    }
-
-    /* Cụm nút điều hướng đặt dưới tiêu đề */
-    .ck-page-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 0;
-        margin-bottom: 24px;
+        line-height: 1.6;
     }
 
     .ck-btn {
@@ -67,23 +61,14 @@
 
     .ck-btn-primary {
         background: #2563eb;
+        border-color: #2563eb;
         color: #fff;
     }
 
     .ck-btn-primary:hover {
         background: #1d4ed8;
+        border-color: #1d4ed8;
         color: #fff;
-    }
-
-    .ck-btn-nav {
-        border-color: #dbe3ee;
-        background: #fff;
-        color: #334155;
-    }
-
-    .ck-btn-nav:hover {
-        background: #f8fafc;
-        color: #172b4d;
     }
 
     .ck-btn-edit {
@@ -108,10 +93,11 @@
     }
 
     .ck-panel {
+        width: 100%;
         margin-bottom: 22px;
         overflow: hidden;
         border: 1px solid #e2eaf4;
-        border-radius: 14px;
+        border-radius: 16px;
         background: #fff;
         box-shadow: 0 4px 18px rgba(35, 61, 96, .04);
     }
@@ -124,6 +110,7 @@
         margin: 0;
         font-size: 18px;
         font-weight: 750;
+        color: #17345d;
     }
 
     .ck-panel-subtitle {
@@ -159,16 +146,18 @@
 
     .ck-field input,
     .ck-field textarea {
+        display: block;
         width: 100%;
         min-height: 43px;
         padding: 10px 12px;
         border: 1px solid #d7e1ee;
-        border-radius: 8px;
+        border-radius: 9px;
         outline: none;
         background: #fff;
         color: #17345d;
-        font: inherit;
+        font-family: inherit;
         font-size: 13px;
+        transition: border-color .15s, box-shadow .15s;
     }
 
     .ck-field input:focus,
@@ -177,14 +166,24 @@
         box-shadow: 0 0 0 3px rgba(37, 99, 235, .09);
     }
 
+    .ck-field textarea {
+        resize: vertical;
+    }
+
+    .ck-submit {
+        display: flex;
+        align-items: flex-end;
+    }
+
     .ck-alert {
         margin-bottom: 18px;
         padding: 12px 15px;
         border: 1px solid #bbf7d0;
-        border-radius: 9px;
+        border-radius: 10px;
         background: #f0fdf4;
         color: #166534;
         font-size: 14px;
+        line-height: 1.6;
     }
 
     .ck-alert-error {
@@ -205,7 +204,7 @@
     .ck-count {
         padding: 8px 12px;
         border: 1px solid #dbeafe;
-        border-radius: 8px;
+        border-radius: 9px;
         background: #eff6ff;
         color: #1d4ed8;
         font-size: 13px;
@@ -213,6 +212,7 @@
     }
 
     .ck-table-wrap {
+        width: 100%;
         overflow-x: auto;
     }
 
@@ -222,7 +222,7 @@
     }
 
     .ck-table th {
-        padding: 13px 20px;
+        padding: 14px 20px;
         border-top: 1px solid #edf1f6;
         border-bottom: 1px solid #e2eaf4;
         background: #f8fafc;
@@ -241,6 +241,10 @@
         font-size: 13px;
         line-height: 1.6;
         vertical-align: middle;
+    }
+
+    .ck-table tbody tr {
+        transition: background .15s;
     }
 
     .ck-table tbody tr:hover td {
@@ -263,7 +267,7 @@
     }
 
     .ck-description {
-        min-width: 220px;
+        min-width: 180px;
         max-width: 480px;
         overflow-wrap: anywhere;
     }
@@ -307,11 +311,17 @@
         justify-content: center;
         padding: 0 10px;
         border: 1px solid #dbe3ee;
-        border-radius: 7px;
+        border-radius: 8px;
         background: #fff;
         color: #475569;
         font-size: 12px;
         text-decoration: none;
+        transition: background .15s, color .15s;
+    }
+
+    .ck-page-link:hover {
+        background: #eff6ff;
+        color: #1d4ed8;
     }
 
     .ck-page-current {
@@ -325,6 +335,7 @@
         color: #cbd5e1;
     }
 
+    /* Hộp thoại sửa chuyên khoa */
     .ck-modal {
         position: fixed;
         inset: 0;
@@ -347,14 +358,16 @@
         overflow-y: auto;
         padding: 25px;
         border: 1px solid #e2eaf4;
-        border-radius: 14px;
+        border-radius: 16px;
         background: #fff;
         box-shadow: 0 20px 60px rgba(15, 23, 42, .18);
     }
 
     .ck-modal-box h2 {
         margin: 0 0 7px;
+        color: #17345d;
         font-size: 20px;
+        font-weight: 750;
     }
 
     .ck-modal-box > p {
@@ -377,19 +390,19 @@
         margin-top: 8px;
     }
 
-    @media (max-width: 1050px) {
+    @media (max-width: 1100px) {
         .ck-form {
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
-        .ck-form .ck-submit {
+        .ck-submit {
             grid-column: 1 / -1;
         }
     }
 
     @media (max-width: 640px) {
         .ck-page {
-            padding: 20px 12px 28px;
+            padding: 20px 4px 28px;
         }
 
         .ck-title h1 {
@@ -404,20 +417,12 @@
             grid-template-columns: 1fr;
         }
 
-        .ck-form .ck-submit {
+        .ck-submit {
             grid-column: auto;
         }
 
-        .ck-form .ck-btn {
+        .ck-submit .ck-btn {
             width: 100%;
-        }
-
-        .ck-page-actions {
-            margin-bottom: 20px;
-        }
-
-        .ck-page-actions .ck-btn {
-            flex: 1 1 auto;
         }
 
         .ck-list-heading {
@@ -451,18 +456,7 @@
         </div>
     </header>
 
-    <div class="ck-page-actions" aria-label="Điều hướng quản lý">
-        <a href="{{ route('admin.tai-khoan.index') }}" class="ck-btn ck-btn-nav">
-            <i class="bi bi-person-gear"></i>
-            Quản lý tài khoản
-        </a>
-
-        <a href="{{ route('admin.bac-si.index') }}" class="ck-btn ck-btn-nav">
-            <i class="bi bi-people"></i>
-            Quản lý nhân viên
-        </a>
-    </div>
-
+    {{-- Thông báo kết quả --}}
     @if (session('thong_bao'))
         <div class="ck-alert" role="status">
             {{ session('thong_bao') }}
@@ -483,8 +477,13 @@
         </div>
     @endif
 
+    {{-- Biểu mẫu thêm chuyên khoa --}}
     <section class="ck-panel ck-form-panel">
-        <h2 class="ck-panel-title">＋ Thêm chuyên khoa</h2>
+        <h2 class="ck-panel-title">
+            <i class="bi bi-plus-circle me-1"></i>
+            Thêm chuyên khoa
+        </h2>
+
         <p class="ck-panel-subtitle">
             Nhập mã và tên chuyên khoa. Mô tả có thể để trống.
         </p>
@@ -533,12 +532,14 @@
 
             <div class="ck-submit">
                 <button type="submit" class="ck-btn ck-btn-primary">
-                    + Thêm chuyên khoa
+                    <i class="bi bi-plus-lg"></i>
+                    Thêm chuyên khoa
                 </button>
             </div>
         </form>
     </section>
 
+    {{-- Danh sách chuyên khoa --}}
     <section class="ck-panel">
         <div class="ck-list-heading">
             <div>
@@ -549,7 +550,9 @@
             </div>
 
             <div class="ck-count">
-                Tổng cộng: <strong>{{ $chuyenKhoas->total() }}</strong> chuyên khoa
+                Tổng cộng:
+                <strong>{{ $chuyenKhoas->total() }}</strong>
+                chuyên khoa
             </div>
         </div>
 
@@ -560,7 +563,7 @@
                         <th>Mã chuyên khoa</th>
                         <th>Tên chuyên khoa</th>
                         <th>Mô tả</th>
-                        <th style="text-align:center">Thao tác</th>
+                        <th style="text-align: center;">Thao tác</th>
                     </tr>
                 </thead>
 
@@ -579,7 +582,7 @@
                                 {{ $chuyenKhoa->mo_ta ?: 'Chưa có mô tả' }}
                             </td>
 
-                            <td style="text-align:center">
+                            <td style="text-align: center;">
                                 <button
                                     type="button"
                                     class="ck-btn ck-btn-edit"
@@ -588,6 +591,7 @@
                                     data-mo-ta="{{ $chuyenKhoa->mo_ta }}"
                                     data-update-url="{{ route('admin.chuyen-khoa.update', $chuyenKhoa->ma_ck) }}"
                                 >
+                                    <i class="bi bi-pencil-square"></i>
                                     Sửa
                                 </button>
                             </td>
@@ -603,6 +607,7 @@
             </table>
         </div>
 
+        {{-- Phân trang --}}
         @if ($chuyenKhoas->hasPages())
             <div class="ck-pagination">
                 <p>
@@ -651,6 +656,7 @@
     </section>
 </div>
 
+{{-- Hộp thoại cập nhật chuyên khoa --}}
 <div
     class="ck-modal"
     id="suaChuyenKhoaModal"
@@ -698,6 +704,7 @@
                 </button>
 
                 <button type="submit" class="ck-btn ck-btn-primary">
+                    <i class="bi bi-check2"></i>
                     Lưu thay đổi
                 </button>
             </div>

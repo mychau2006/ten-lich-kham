@@ -63,11 +63,11 @@ class DangNhapController extends Controller
             case 'benh_nhan':
                 return redirect()->route('dat-lich');
 
-            case 'le_tan':
-            case 'bac_si':
-                return redirect()->route('dat-lich')
-                    ->with('thong_bao', 'Đăng nhập thành công. Khu vực nhân viên đang được hoàn thiện.');
+           case 'le_tan':
+    return redirect()->route('le-tan.tong-quan');
 
+case 'bac_si':
+    return redirect()->route('bac-si.tong-quan');
             default:
                 Auth::logout();
                 $request->session()->invalidate();
