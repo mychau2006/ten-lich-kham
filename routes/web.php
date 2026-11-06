@@ -20,7 +20,9 @@ use App\Http\Controllers\Admin\AdminLichLamViecController;
 use App\Http\Controllers\LeTanController;
 use App\Http\Controllers\BacSiController;
 use App\Http\Controllers\PhieuKhamController;
-
+use App\Http\Controllers\LichSuKhamController;
+use App\Http\Controllers\KetQuaCanLamSangController;
+use App\Http\Controllers\LichSuKhamBenhNhanController;
 // =====================================================
 // TRANG CHỦ
 // =====================================================
@@ -121,6 +123,16 @@ Route::middleware(['auth', 'vai_tro:benh_nhan'])->group(function () {
 
     Route::post('/lich-hen/{maLichHen}/huy', [HuyLichController::class, 'huy'])
         ->name('lich-hen.huy');
+
+Route::get('/lich-su-kham', [
+    LichSuKhamBenhNhanController::class,
+    'index'
+])->name('benh-nhan.lich-su-kham');
+
+Route::get('/lich-su-kham/{maLichHen}', [
+    LichSuKhamBenhNhanController::class,
+    'show'
+])->name('benh-nhan.lich-su-kham.chi-tiet');
 
 });
 
@@ -361,5 +373,23 @@ Route::post('/bac-si/phieu-kham/{maLichHen}', [
     PhieuKhamController::class,
     'store'
 ])->name('bac-si.phieu-kham.store');
+
+// Chi tiết phiếu khám
+Route::get('/bac-si/phieu-kham/chi-tiet/{maPhieu}', [
+    PhieuKhamController::class,
+    'show'
+])->name('bac-si.phieu-kham.show');
+
+// FR18: Tra cứu lịch sử khám cũ
+Route::get('/bac-si/lich-su-kham/{maLichHen}', [
+    LichSuKhamController::class,
+    'index'
+])->name('bac-si.lich-su-kham');
+
+// FR21: Thêm kết quả cận lâm sàng
+Route::post('/bac-si/phieu-kham/{maPhieu}/ket-qua-can-lam-sang', [
+    KetQuaCanLamSangController::class,
+    'store'
+])->name('bac-si.ket-qua-can-lam-sang.store');
 
 });
