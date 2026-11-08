@@ -511,6 +511,12 @@
                             Quản lý lịch hẹn
                         </a>
 
+                        <a href="{{ route('admin.thong-ke') }}"
+   class="{{ request()->routeIs('admin.thong-ke') ? 'on' : '' }}">
+    <i class="bi bi-bar-chart-line me-2"></i>
+    Thống kê
+</a>
+
                         <a href="{{ route('admin.tai-khoan.index') }}"
                            class="{{ request()->routeIs('admin.tai-khoan.*') ? 'on' : '' }}">
                             <i class="bi bi-gear-fill me-2"></i>
@@ -533,6 +539,12 @@
                            class="{{ $on === 'lich-kham' ? 'on' : '' }}">
                             Lịch khám
                         </a>
+
+                            <a href="{{ route('benh-nhan.lich-su-kham') }}"
+       class="{{ $on === 'lich-su-kham' ? 'on' : '' }}">
+        <i class="bi bi-clock-history me-2"></i>
+        Lịch sử khám
+    </a>
 
                         {{-- Thông báo của bệnh nhân --}}
                         <a href="{{ route('thong-bao') }}"

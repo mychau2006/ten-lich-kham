@@ -12,6 +12,8 @@ use App\Http\Controllers\HuyLichController;
 use App\Http\Controllers\ThongBaoController;
 use App\Http\Controllers\QuanTriCaController;
 use App\Http\Controllers\QuanTriLichHenController;
+use App\Http\Controllers\DoiLichController;
+use App\Http\Controllers\Admin\AdminThongKeController;
 
 use App\Http\Controllers\Admin\AdminTaiKhoanController;
 use App\Http\Controllers\Admin\AdminChuyenKhoaController;
@@ -121,6 +123,12 @@ Route::middleware(['auth', 'vai_tro:benh_nhan'])->group(function () {
     Route::get('/lich-hen-cua-toi', [TrangTamController::class, 'lichHen'])
         ->name('lich-hen');
 
+         Route::get('/lich-hen/{maLichHen}/doi', [DoiLichController::class, 'edit'])
+        ->name('lich-hen.doi');
+
+    Route::put('/lich-hen/{maLichHen}/doi', [DoiLichController::class, 'update'])
+        ->name('lich-hen.doi.cap-nhat');
+
     Route::post('/lich-hen/{maLichHen}/huy', [HuyLichController::class, 'huy'])
         ->name('lich-hen.huy');
 
@@ -169,6 +177,10 @@ Route::middleware(['auth', 'vai_tro:admin'])->group(function () {
         AdminTaiKhoanController::class,
         'store'
     ])->name('admin.tai-khoan.store');
+
+    Route::get('/quan-tri/thong-ke', 
+    [AdminThongKeController::class, 'index'])
+    ->name('admin.thong-ke');
 
 
     // =================================================

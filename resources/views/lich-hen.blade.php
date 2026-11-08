@@ -187,6 +187,28 @@
         background: #edf1f7;
     }
 
+    .btn-doi-lich {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 12px;
+    border: 1px solid #2f6fd6;
+    border-radius: 8px;
+    background: #fff;
+    color: #2459a8;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.btn-doi-lich:hover {
+    background: #2f6fd6;
+    color: #fff;
+    text-decoration: none;
+}
+
     .btn-huy-lich {
         padding: 7px 12px;
         border: 1px solid #dc3545;
@@ -507,23 +529,37 @@
                                 </td>
 
                                 <td>
-                                    @if ($lich->trang_thai === 'da_dat')
-                                        <form
-                                            action="{{ route('lich-hen.huy', $lich->ma_lich_hen) }}"
-                                            method="POST"
-                                            class="form-huy-lich">
-                                            @csrf
-                                            <button
-                                                type="button"
-                                                class="btn-huy-lich"
-                                                onclick="moXacNhanHuy(this)">
-                                                Hủy lịch
-                                            </button>
-                                        </form>
-                                    @else
-                                        <span class="text-secondary">—</span>
-                                    @endif
-                                </td>
+    @if ($lich->trang_thai === 'da_dat')
+        <div class="d-flex flex-wrap gap-2">
+
+            {{-- Đổi lịch --}}
+            <a
+                href="{{ route('lich-hen.doi', $lich->ma_lich_hen) }}"
+                class="btn-doi-lich">
+                Đổi lịch
+            </a>
+
+            {{-- Hủy lịch --}}
+            <form
+                action="{{ route('lich-hen.huy', $lich->ma_lich_hen) }}"
+                method="POST"
+                class="form-huy-lich">
+                @csrf
+
+                <button
+                    type="button"
+                    class="btn-huy-lich"
+                    onclick="moXacNhanHuy(this)">
+                    Hủy lịch
+                </button>
+            </form>
+
+        </div>
+    @else
+        <span class="text-secondary">—</span>
+    @endif
+</td>
+
                             </tr>
                         @endforeach
                     </tbody>

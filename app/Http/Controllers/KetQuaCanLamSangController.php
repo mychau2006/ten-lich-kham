@@ -52,9 +52,7 @@ class KetQuaCanLamSangController extends Controller
 
         $tep = $request->file('tep');
 
-        $tenGoc = $tep->getClientOriginalName();
        $duongDan = $tep->store('ket-qua-can-lam-sang', 'public');
-
         do {
             $maKetQua = 'KQ' . strtoupper(bin2hex(random_bytes(4)));
         } while (
@@ -67,7 +65,7 @@ class KetQuaCanLamSangController extends Controller
             'ma_ket_qua' => $maKetQua,
             'ma_phieu' => $maPhieu,
             'loai_ket_qua' => $request->input('loai_ket_qua'),
-            'ten_ket_qua' => $tenGoc,
+            'ten_ket_qua' => $request->input('ten_ket_qua'),
             'duong_dan_tep' => $duongDan,
             'mo_ta' => $request->input('mo_ta'),
             'ngay_cap_nhat' => now(),

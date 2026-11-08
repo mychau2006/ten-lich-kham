@@ -7,6 +7,7 @@ use DomainException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use App\Jobs\GuiEmailXacNhanDatLich;
 
 class XacNhanDatLichController extends Controller
 {
@@ -27,8 +28,8 @@ class XacNhanDatLichController extends Controller
         $maKhung = (string) $request->input('ma_khung_gio');
         $maBn    = (string) $request->input('ma_bn');
 
-        try {
-            DB::transaction(function () use ($maKhung, $maBn) {
+try {
+    $maLh = DB::transaction(function () use ($maKhung, $maBn) {
                 // 1. Khóa dòng bệnh nhân (chỉ hồ sơ thuộc tài khoản đang đăng nhập)
                 $bn = DB::table('benh_nhan')
                     ->where('ma_bn', $maBn)->where('ma_tk', Auth::id())
@@ -97,7 +98,10 @@ if ($thoiDiemBatDau->lessThanOrEqualTo(now('Asia/Ho_Chi_Minh'))) {
                     'trang_thai'   => 'da_dat',
                     'uu_tien'      => 0,
                 ]);
+                return $maLh;
             });
+            GuiEmailXacNhanDatLich::dispatch($maLh);
+            
         } catch (DomainException $e) {
             return back()->with('loi', $e->getMessage());
         }

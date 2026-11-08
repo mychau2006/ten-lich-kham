@@ -108,10 +108,17 @@ class LichSuKhamBenhNhanController extends Controller
             ->orderBy('t.ten_thuoc')
             ->get();
 
+            // FR10: Lấy kết quả cận lâm sàng của lần khám
+$ketQuaCanLamSang = DB::table('ket_qua_can_lam_sang')
+    ->where('ma_phieu', $lanKham->ma_phieu)
+    ->orderByDesc('ngay_cap_nhat')
+    ->get();
+
         return view('benh-nhan.chi-tiet-lich-kham', compact(
             'benhNhan',
             'lanKham',
-            'donThuoc'
+            'donThuoc',
+            'ketQuaCanLamSang'
         ));
     }
 }
