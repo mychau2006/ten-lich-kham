@@ -27,6 +27,7 @@ class TaiKhoanSeeder extends Seeder
             [
                 'ma_tk' => 'TK02',
                 'email' => 'letan@example.com',
+                'so_dien_thoai' => '0900000002',
                 'mat_khau' => $password,
                 'vai_tro' => 'le_tan',
                 'trang_thai' => 'hoat_dong',
@@ -36,6 +37,7 @@ class TaiKhoanSeeder extends Seeder
             [
                 'ma_tk' => 'TK03',
                 'email' => 'bacsi1@example.com',
+                'so_dien_thoai' => '0900000003',
                 'mat_khau' => $password,
                 'vai_tro' => 'bac_si',
                 'trang_thai' => 'hoat_dong',
@@ -45,6 +47,7 @@ class TaiKhoanSeeder extends Seeder
             [
                 'ma_tk' => 'TK04',
                 'email' => 'bacsi2@example.com',
+                'so_dien_thoai' => '0900000004',
                 'mat_khau' => $password,
                 'vai_tro' => 'bac_si',
                 'trang_thai' => 'hoat_dong',

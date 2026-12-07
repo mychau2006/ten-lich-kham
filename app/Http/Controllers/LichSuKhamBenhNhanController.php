@@ -12,27 +12,34 @@ class LichSuKhamBenhNhanController extends Controller
      */
     public function index()
     {
-        // Tìm hồ sơ bệnh nhân đang đăng nhập
-        $benhNhan = DB::table('benh_nhan')
+        // Tìm các hồ sơ bệnh nhân thuộc tài khoản đang đăng nhập
+        $maBnList = DB::table('benh_nhan')
             ->where('ma_tk', Auth::id())
-            ->select('ma_bn', 'ho_ten')
-            ->first();
+            ->pluck('ma_bn');
 
-        if (!$benhNhan) {
+        if ($maBnList->isEmpty()) {
             abort(403, 'Tài khoản chưa được liên kết với hồ sơ bệnh nhân.');
         }
 
+        // Lấy hồ sơ bệnh nhân đầu tiên để hiển thị thông tin chung
+        $benhNhan = DB::table('benh_nhan')
+            ->whereIn('ma_bn', $maBnList)
+            ->select('ma_bn', 'ho_ten')
+            ->first();
+
         // Lấy các lần khám đã hoàn thành
+        // Bao gồm lịch sử của bản thân và người thân
         $lichSuKham = DB::table('lich_hen as h')
             ->join('khung_gio_kham as k', 'h.ma_khung_gio', '=', 'k.ma_khung_gio')
             ->join('lich_lam_viec as l', 'k.ma_lich', '=', 'l.ma_lich')
             ->join('bac_si as bs', 'l.ma_bs', '=', 'bs.ma_bs')
             ->join('nhan_vien as nv', 'bs.ma_nv', '=', 'nv.ma_nv')
             ->join('phieu_kham as pk', 'h.ma_lich_hen', '=', 'pk.ma_lich_hen')
-            ->where('h.ma_bn', $benhNhan->ma_bn)
+            ->whereIn('h.ma_bn', $maBnList)
             ->where('h.trang_thai', 'hoan_thanh')
             ->select(
                 'h.ma_lich_hen',
+                'h.ma_bn',
                 'pk.ma_phieu',
                 'l.ngay_lam',
                 'k.gio_bat_dau',
@@ -55,18 +62,24 @@ class LichSuKhamBenhNhanController extends Controller
      */
     public function show($maLichHen)
     {
-        // Tìm hồ sơ bệnh nhân đang đăng nhập
-        $benhNhan = DB::table('benh_nhan')
+        // Tìm các hồ sơ bệnh nhân thuộc tài khoản đang đăng nhập
+        $maBnList = DB::table('benh_nhan')
             ->where('ma_tk', Auth::id())
-            ->select('ma_bn', 'ho_ten')
-            ->first();
+            ->pluck('ma_bn');
 
-        if (!$benhNhan) {
+        if ($maBnList->isEmpty()) {
             abort(403, 'Tài khoản chưa được liên kết với hồ sơ bệnh nhân.');
         }
 
+        // Lấy hồ sơ bệnh nhân đầu tiên để hiển thị thông tin chung
+        $benhNhan = DB::table('benh_nhan')
+            ->whereIn('ma_bn', $maBnList)
+            ->select('ma_bn', 'ho_ten')
+            ->first();
+
         // Lấy thông tin lần khám
-        // Đồng thời kiểm tra lần khám có thực sự thuộc bệnh nhân này hay không
+        // Đồng thời kiểm tra lần khám có thuộc một trong các hồ sơ
+        // của tài khoản đang đăng nhập hay không
         $lanKham = DB::table('lich_hen as h')
             ->join('khung_gio_kham as k', 'h.ma_khung_gio', '=', 'k.ma_khung_gio')
             ->join('lich_lam_viec as l', 'k.ma_lich', '=', 'l.ma_lich')
@@ -74,7 +87,7 @@ class LichSuKhamBenhNhanController extends Controller
             ->join('nhan_vien as nv', 'bs.ma_nv', '=', 'nv.ma_nv')
             ->join('phieu_kham as pk', 'h.ma_lich_hen', '=', 'pk.ma_lich_hen')
             ->where('h.ma_lich_hen', $maLichHen)
-            ->where('h.ma_bn', $benhNhan->ma_bn)
+            ->whereIn('h.ma_bn', $maBnList)
             ->where('h.trang_thai', 'hoan_thanh')
             ->select(
                 'h.ma_lich_hen',
@@ -108,11 +121,11 @@ class LichSuKhamBenhNhanController extends Controller
             ->orderBy('t.ten_thuoc')
             ->get();
 
-            // FR10: Lấy kết quả cận lâm sàng của lần khám
-$ketQuaCanLamSang = DB::table('ket_qua_can_lam_sang')
-    ->where('ma_phieu', $lanKham->ma_phieu)
-    ->orderByDesc('ngay_cap_nhat')
-    ->get();
+        // FR10: Lấy kết quả cận lâm sàng của lần khám
+        $ketQuaCanLamSang = DB::table('ket_qua_can_lam_sang')
+            ->where('ma_phieu', $lanKham->ma_phieu)
+            ->orderByDesc('ngay_cap_nhat')
+            ->get();
 
         return view('benh-nhan.chi-tiet-lich-kham', compact(
             'benhNhan',

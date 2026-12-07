@@ -146,6 +146,24 @@ class DoiLichController extends Controller
                 }
 
                 /*
+                 * Khóa hồ sơ bệnh nhân đang được đổi lịch.
+                 *
+                 * Việc khóa dòng bệnh nhân giúp tránh trường hợp
+                 * hai giao dịch đồng thời cùng kiểm tra và cập nhật
+                 * lịch của cùng một bệnh nhân.
+                 */
+                $benhNhan = DB::table('benh_nhan')
+                    ->where('ma_bn', $lich->ma_bn)
+                    ->lockForUpdate()
+                    ->first();
+
+                if (!$benhNhan) {
+                    throw new DomainException(
+                        'Không tìm thấy hồ sơ bệnh nhân.'
+                    );
+                }
+
+                /*
                  * 2. Lấy thông tin khung giờ hiện tại.
                  */
                 $thongTinCu = DB::table('khung_gio_kham as k')
@@ -333,30 +351,30 @@ class DoiLichController extends Controller
                                 '<',
                                 $khungMoi->gio_ket_thuc
                             )
-                            ->where(
-                                'kk.gio_ket_thuc',
-                                '>',
-                                $khungMoi->gio_bat_dau
-                            );
+                                ->where(
+                                    'kk.gio_ket_thuc',
+                                    '>',
+                                    $khungMoi->gio_bat_dau
+                                );
                         })
 
                         /*
                          * Trường hợp 2:
                          * Cùng bác sĩ trong cùng ca.
                          */
-                        ->orWhere(function ($q2) use (
-                            $lichLamViecMoi
-                        ) {
+                            ->orWhere(function ($q2) use (
+                                $lichLamViecMoi
+                            ) {
 
-                            $q2->where(
-                                'll.ma_bs',
-                                $lichLamViecMoi->ma_bs
-                            )
-                            ->where(
-                                'll.ma_ca',
-                                $lichLamViecMoi->ma_ca
-                            );
-                        });
+                                $q2->where(
+                                    'll.ma_bs',
+                                    $lichLamViecMoi->ma_bs
+                                )
+                                    ->where(
+                                        'll.ma_ca',
+                                        $lichLamViecMoi->ma_ca
+                                    );
+                            });
                     })
                     ->exists();
 
@@ -372,6 +390,9 @@ class DoiLichController extends Controller
                  * Không tạo lịch mới.
                  * Không hủy lịch cũ.
                  * Chỉ thay ma_khung_gio.
+                 *
+                 * Đặt lại thoi_diem_nhac để hệ thống
+                 * tạo lại thời điểm nhắc theo lịch mới.
                  */
                 DB::table('lich_hen')
                     ->where(
@@ -380,6 +401,7 @@ class DoiLichController extends Controller
                     )
                     ->update([
                         'ma_khung_gio' => $maKhungMoi,
+                        'thoi_diem_nhac' => null,
                         'updated_at' => now(),
                     ]);
             });

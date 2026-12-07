@@ -36,7 +36,7 @@ return new class extends Migration
 
             $table->foreign('ma_tk_dat')
                   ->references('ma_tk')
-                  ->on('TAI_KHOAN')
+                  ->on('tai_khoan')
                   ->restrictOnDelete();
 
             $table->timestamps();

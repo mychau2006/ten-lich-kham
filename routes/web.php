@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 
+use App\Http\Controllers\Admin\AdminPhongKhamController;
+use App\Http\Controllers\Admin\AdminThuocController;
 use App\Http\Controllers\DangKyController;
 use App\Http\Controllers\DangNhapController;
 use App\Http\Controllers\DatLichController;
@@ -159,6 +161,44 @@ Route::get('/thong-bao', [ThongBaoController::class, 'index'])
 // =====================================================
 
 Route::middleware(['auth', 'vai_tro:admin'])->group(function () {
+
+
+    // QUẢN LÝ PHÒNG KHÁM
+Route::get('/admin/phong-kham', [
+    AdminPhongKhamController::class,
+    'index'
+])->name('admin.phong-kham.index');
+
+Route::post('/admin/phong-kham', [
+    AdminPhongKhamController::class,
+    'store'
+])->name('admin.phong-kham.store');
+
+Route::put('/admin/phong-kham/{maPhong}', [
+    AdminPhongKhamController::class,
+    'update'
+])->name('admin.phong-kham.update');
+
+// QUẢN LÝ DANH MỤC THUỐC
+Route::get('/admin/thuoc', [
+    AdminThuocController::class,
+    'index'
+])->name('admin.thuoc.index');
+
+Route::post('/admin/thuoc', [
+    AdminThuocController::class,
+    'store'
+])->name('admin.thuoc.store');
+
+Route::put('/admin/thuoc/{maThuoc}', [
+    AdminThuocController::class,
+    'update'
+])->name('admin.thuoc.update');
+
+Route::patch('/admin/thuoc/{maThuoc}/trang-thai', [
+    AdminThuocController::class,
+    'doiTrangThai'
+])->name('admin.thuoc.doi-trang-thai');
 
     Route::get('/admin/tai-khoan', [AdminTaiKhoanController::class, 'index'])
         ->name('admin.tai-khoan.index');

@@ -15,7 +15,7 @@ return new class extends Migration
             $table->string('ma_tk', 20)->unique();
             $table->foreign('ma_tk')
                   ->references('ma_tk')
-                  ->on('TAI_KHOAN')
+                  ->on('tai_khoan')
                   ->cascadeOnDelete();
 
             $table->string('ho_ten', 100);

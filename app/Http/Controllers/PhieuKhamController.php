@@ -69,7 +69,7 @@ class PhieuKhamController extends Controller
             return redirect()->route('bac-si.danh-sach-cho')
                 ->with('error', 'Lịch hẹn này đã có phiếu khám.');
         }
-$thuocs = DB::table('THUOC')
+$thuocs = DB::table('thuoc')
     ->where('trang_thai', 'con_dung')
     ->orderBy('ten_thuoc')
     ->get();
@@ -94,7 +94,7 @@ public function store(Request $request, $maLichHen)
         'chan_doan'   => 'required|string|max:10000',
         'loi_dan'     => 'nullable|string|max:10000',
         'thuoc'       => 'nullable|array',
-        'thuoc.*'     => 'required|string|distinct|exists:THUOC,ma_thuoc',
+        'thuoc.*'     => 'required|string|distinct|exists:thuoc,ma_thuoc',
         'lieu_dung'   => 'nullable|array',
         'lieu_dung.*' => 'required|string|max:255',
         'so_luong'    => 'nullable|array',
@@ -181,7 +181,7 @@ public function store(Request $request, $maLichHen)
             }
 
             if (count($thuocs) > 0) {
-                $soThuocHopLe = DB::table('THUOC')
+                $soThuocHopLe = DB::table('thuoc')
                     ->whereIn('ma_thuoc', $thuocs)
                     ->where('trang_thai', 'con_dung')
                     ->count();
@@ -213,7 +213,7 @@ public function store(Request $request, $maLichHen)
             foreach ($thuocs as $index => $maThuoc) {
                 $maChiTiet = 'CT' . strtoupper(bin2hex(random_bytes(4)));
 
-                DB::table('CT_DON_THUOC')->insert([
+                DB::table('ct_don_thuoc')->insert([
                     'ma_ct' => $maChiTiet,
                     'ma_phieu' => $maPhieu,
                     'ma_thuoc' => $maThuoc,
@@ -278,8 +278,8 @@ public function show($maPhieu)
         'Không tìm thấy phiếu khám hoặc bạn không có quyền xem phiếu khám này.'
     );
 
-    $donThuoc = DB::table('CT_DON_THUOC as ct')
-        ->join('THUOC as t', 'ct.ma_thuoc', '=', 't.ma_thuoc')
+    $donThuoc = DB::table('ct_don_thuoc as ct')
+        ->join('thuoc as t', 'ct.ma_thuoc', '=', 't.ma_thuoc')
         ->where('ct.ma_phieu', $maPhieu)
         ->select(
             'ct.ma_ct',
@@ -292,7 +292,7 @@ public function show($maPhieu)
         ->orderBy('t.ten_thuoc')
         ->get();
 
-        $ketQuaCanLamSang = DB::table('KET_QUA_CAN_LAM_SANG')
+        $ketQuaCanLamSang = DB::table('ket_qua_can_lam_sang')
     ->where('ma_phieu', $maPhieu)
     ->orderByDesc('ngay_cap_nhat')
     ->get();

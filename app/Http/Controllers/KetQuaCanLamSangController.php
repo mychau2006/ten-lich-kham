@@ -56,12 +56,12 @@ class KetQuaCanLamSangController extends Controller
         do {
             $maKetQua = 'KQ' . strtoupper(bin2hex(random_bytes(4)));
         } while (
-            DB::table('KET_QUA_CAN_LAM_SANG')
+            DB::table('ket_qua_can_lam_sang')
                 ->where('ma_ket_qua', $maKetQua)
                 ->exists()
         );
 
-        DB::table('KET_QUA_CAN_LAM_SANG')->insert([
+        DB::table('ket_qua_can_lam_sang')->insert([
             'ma_ket_qua' => $maKetQua,
             'ma_phieu' => $maPhieu,
             'loai_ket_qua' => $request->input('loai_ket_qua'),

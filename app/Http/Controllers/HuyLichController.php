@@ -14,7 +14,7 @@ class HuyLichController extends Controller
         try {
             DB::transaction(function () use ($maLichHen) {
                 // Khóa lịch hẹn để tránh hai yêu cầu xử lý cùng lúc
-                $lich = DB::table('LICH_HEN')
+                $lich = DB::table('lich_hen')
                     ->where('ma_lich_hen', $maLichHen)
                     ->lockForUpdate()
                     ->first();
@@ -38,9 +38,9 @@ class HuyLichController extends Controller
                 }
 
                 // Lấy ngày và giờ khám để không hủy lịch đã qua
-                $thongTin = DB::table('KHUNG_GIO_KHAM as k')
+                $thongTin = DB::table('khung_gio_kham as k')
                     ->join(
-                        'LICH_LAM_VIEC as l',
+                        'lich_lam_viec as l',
                         'k.ma_lich',
                         '=',
                         'l.ma_lich'
@@ -69,7 +69,7 @@ class HuyLichController extends Controller
                 }
 
                 // Đánh dấu đã hủy; lượt trống sẽ được tính lại tự động
-                DB::table('LICH_HEN')
+                DB::table('lich_hen')
                     ->where('ma_lich_hen', $maLichHen)
                     ->update([
                         'trang_thai' => 'da_huy',

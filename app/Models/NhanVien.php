@@ -7,7 +7,7 @@ use App\Models\TaiKhoan;
 
 class NhanVien extends Model
 {
-    protected $table = 'NHAN_VIEN';
+    protected $table = 'nhan_vien';
 
     protected $primaryKey = 'ma_nv';
 

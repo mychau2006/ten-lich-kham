@@ -3,7 +3,6 @@
 namespace App\Jobs;
 
 use App\Mail\NhacLichHenMail;
-use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -27,13 +26,8 @@ class GuiEmailNhacLichHen implements ShouldQueue
             ->join('benh_nhan as bn', 'h.ma_bn', '=', 'bn.ma_bn')
             ->join('khung_gio_kham as k', 'h.ma_khung_gio', '=', 'k.ma_khung_gio')
             ->join('lich_lam_viec as ll', 'k.ma_lich', '=', 'll.ma_lich')
-            ->join('nhan_vien as nv', function ($join) {
-                $join->on(
-                    DB::raw("CONCAT('NV', ll.ma_bs)"),
-                    '=',
-                    'nv.ma_nv'
-                );
-            })
+            ->join('bac_si as bs', 'll.ma_bs', '=', 'bs.ma_bs')
+            ->join('nhan_vien as nv', 'bs.ma_nv', '=', 'nv.ma_nv')
             ->where('h.ma_lich_hen', $this->maLichHen)
             ->where('h.trang_thai', 'da_dat')
             ->select(

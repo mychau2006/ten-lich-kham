@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class BacSi extends Model
 {
-    protected $table = 'BAC_SI';
+    protected $table = 'bac_si';
 
     protected $primaryKey = 'ma_bs';
 

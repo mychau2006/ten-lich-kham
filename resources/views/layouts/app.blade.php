@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -460,7 +459,9 @@
             && request()->routeIs(
                 'admin.tai-khoan.index',
                 'admin.chuyen-khoa.index',
-                'admin.bac-si.index'
+                'admin.bac-si.index',
+                'admin.phong-kham.index',
+                'admin.thuoc.index'
             );
 
         /*
@@ -541,7 +542,7 @@
                         </a>
 
                             <a href="{{ route('benh-nhan.lich-su-kham') }}"
-       class="{{ $on === 'lich-su-kham' ? 'on' : '' }}">
+        class="{{ $on === 'lich-su-kham' ? 'on' : '' }}">
         <i class="bi bi-clock-history me-2"></i>
         Lịch sử khám
     </a>
@@ -686,6 +687,22 @@
                        @if(request()->routeIs('admin.bac-si.index')) aria-current="page" @endif>
                         <i class="bi bi-people"></i>
                         <span>Quản lý nhân viên</span>
+                    </a>
+
+                    <a href="{{ route('admin.phong-kham.index') }}"
+                       class="admin-sidebar-link {{ request()->routeIs('admin.phong-kham.index') ? 'active' : '' }}"
+                       title="Quản lý phòng khám"
+                       @if(request()->routeIs('admin.phong-kham.index')) aria-current="page" @endif>
+                        <i class="bi bi-door-open"></i>
+                        <span>Quản lý phòng khám</span>
+                    </a>
+
+                    <a href="{{ route('admin.thuoc.index') }}"
+                       class="admin-sidebar-link {{ request()->routeIs('admin.thuoc.index') ? 'active' : '' }}"
+                       title="Quản lý danh mục thuốc"
+                       @if(request()->routeIs('admin.thuoc.index')) aria-current="page" @endif>
+                        <i class="bi bi-capsule"></i>
+                        <span>Quản lý thuốc</span>
                     </a>
                 </nav>
             </aside>
