@@ -144,6 +144,12 @@ class QuanTriCaController extends Controller
                 if (!$lh || $lh->trang_thai !== 'da_dat') {
                     throw new DomainException('Lịch hẹn không còn ở trạng thái Đã đặt nên không thể đổi.');
                 }
+
+                // Khóa dòng bệnh nhân, cùng thứ tự khóa với luồng đổi lịch của bệnh nhân
+                // (lịch hẹn, bệnh nhân, khung giờ mới), để thao tác của quản trị viên
+                // không chạy chồng với việc đặt hoặc đổi lịch cùng lúc của cùng một bệnh nhân.
+                DB::table('benh_nhan')->where('ma_bn', $lh->ma_bn)->lockForUpdate()->first();
+
                 $cu = $this->chiTietLichHen($maLichHen);
 
                 $k = DB::table('khung_gio_kham')->where('ma_khung_gio', $maMoi)->lockForUpdate()->first();
@@ -183,7 +189,12 @@ class QuanTriCaController extends Controller
                     throw new DomainException('Khung giờ mới đã hết lượt.');
                 }
 
-                DB::table('lich_hen')->where('ma_lich_hen', $maLichHen)->update(['ma_khung_gio' => $maMoi]);
+                // Đổi khung giờ và đặt lại thoi_diem_nhac để lịch được nhắc theo giờ mới
+                DB::table('lich_hen')->where('ma_lich_hen', $maLichHen)->update([
+                    'ma_khung_gio'   => $maMoi,
+                    'thoi_diem_nhac' => null,
+                    'updated_at'     => now(),
+                ]);
 
                 $noiDung = 'Lịch khám của ' . $cu->ho_ten . ' ngày ' . Carbon::parse($cu->ngay_lam)->format('d/m/Y') . ' lúc ' . substr($cu->gio_bat_dau, 0, 5)
                     . ' với bác sĩ ' . $cu->ten_bs . ' đã được đổi sang ngày ' . Carbon::parse($llv->ngay_lam)->format('d/m/Y')
