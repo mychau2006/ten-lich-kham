@@ -115,6 +115,9 @@ Route::get('/dang-nhap-nhan-vien', function () {
     return view('dang-nhap-nhan-vien');
 })->name('dang-nhap-nhan-vien');
 
+Route::post('/dang-nhap-nhan-vien', [DangNhapController::class, 'dangNhapNhanVien'])
+    ->name('dang-nhap-nhan-vien.xu-ly');
+
 
 // =====================================================
 // LỊCH HẸN CỦA BỆNH NHÂN

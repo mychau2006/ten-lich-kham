@@ -295,7 +295,7 @@
             </div>
         @endif
 
-        <form method="POST" action="{{ route('dang-nhap.xu-ly') }}">
+        <form method="POST" action="{{ route('dang-nhap-nhan-vien.xu-ly') }}">
             @csrf
 
             <div class="form-group">
